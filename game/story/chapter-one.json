@@ -1,0 +1,1296 @@
+{
+  "scenes": [
+    {
+      "id": "codru",
+      "title": "Codru",
+      "art": "codru",
+      "portrait": "span",
+      "pages": "12–15",
+      "beats": [
+        {
+          "text": "Un spân îți iese în potecă. Zice că știe drumul. Îți vezi de cale. La strâmtoare, alt drumeț, în alte straie și cu glas mai subțire, îți spune tot asta. Îl refuzi și pe el.",
+          "id": "codru_1"
+        },
+        {
+          "text": "Te uiți după o potecă pe care n-ai mai călcat. La răscruce se ivește al treilea drumeț. Și el e spân. Când îi spui ce te-a sfătuit tata, omul își înăbușă râsul.",
+          "id": "codru_2"
+        },
+        {
+          "speaker": "Spânul",
+          "text": "Pe-aici numai de spâni ai să dai. Tocmește-mă, voinice, că ne-apucă noaptea în codru! Mai la vale e un taur care a curmat zilele multora.",
+          "choices": [
+            {
+              "label": "Compară cele trei întâlniri",
+              "feedback": "Hainele și glasul se schimbă, oferta rămâne aceeași. Cititorul recunoaște aceeași persoană înaintea eroului.",
+              "id": "codru_3_1"
+            },
+            {
+              "label": "Gândește-te la avertismentul craiului",
+              "feedback": "Craiul îl avertizase. Rătăcirea și graba îl fac acum pe fiul său să creadă că sfatul nu se poate aplica.",
+              "id": "codru_3_2"
+            }
+          ],
+          "id": "codru_3"
+        },
+        {
+          "text": "Îl iei drept călăuză. Îți cere plosca și varsă apa la rădăcina unui copac. Zice că era stătută. Îți vine să i-o smulgi din mână, dar el a și cotit pe o cărare. La capăt e o fântână.",
+          "id": "codru_4"
+        }
+      ]
+    },
+    {
+      "id": "fantana",
+      "title": "Fântână",
+      "art": "codru",
+      "portrait": "span",
+      "pages": "15–16",
+      "beats": [
+        {
+          "speaker": "Spânul",
+          "expression": "lure",
+          "listener": "harap",
+          "listener_expression": "uneasy",
+          "cue": "water",
+          "voice_id": "fantana_invitatia",
+          "text": "Ți-am umplut plosca, stăpâne. Coboară și tu puțin. Pe arșița asta, abia îți mai vine să ieși de acolo.",
+          "choices": [
+            {
+              "label": "Întreabă cine ține capacul",
+              "feedback": "Îl întrebi dacă rămâne sus. Spânul își sprijină palma pe capac și îți spune să cobori liniștit.",
+              "observation": "Spânul rămâne lângă capac și poate închide singura ieșire. Poziția lui îi dă putere asupra fiului de crai.",
+              "source": "Basmul, PDF p. 16: Spânul trântește capacul și se urcă deasupra. Palma pe capac ține de regia jocului.",
+              "id": "fantana_invitatia_1"
+            },
+            {
+              "label": "Cercetează fântâna și scara",
+              "feedback": "Te apleci peste ghizd. Sub tine se văd treptele ude. Spânul tocmai s-a întors pe același drum, iar asta te liniștește.",
+              "observation": "Scara e singurul drum înapoi. Pentru că Spânul a coborât primul și a ieșit, fiul de crai crede că poate face la fel.",
+              "source": "Basmul, PDF p. 15: fântâna are o singură scară. Spânul coboară primul, umple plosca și iese.",
+              "id": "fantana_invitatia_2"
+            }
+          ],
+          "id": "fantana_invitatia"
+        },
+        {
+          "speaker": "Fiul craiului",
+          "expression": "uneasy",
+          "listener": "span",
+          "listener_expression": "lure",
+          "voice_id": "fantana_coborarea",
+          "text": "Lasă capacul deschis. Cobor doar cât să-mi răcoresc fața.",
+          "id": "fantana_coborarea"
+        },
+        {
+          "cue": "wood",
+          "actor": "harap",
+          "side": "right",
+          "listener": "span",
+          "listener_expression": "press",
+          "voice_id": "fantana_capac",
+          "speaker": "Narator",
+          "passages": [
+            "Prin tălpile cizmelor simți treptele ude.",
+            "Mai ai o treaptă până la apă.",
+            "Capacul se trântește deasupra ta."
+          ],
+          "text": "Prin tălpile cizmelor simți treptele ude. Mai ai o treaptă până la apă. Capacul se trântește deasupra ta.",
+          "id": "fantana_capac"
+        },
+        {
+          "speaker": "Spânul",
+          "expression": "press",
+          "listener": "harap",
+          "listener_expression": "uneasy",
+          "voice_id": "fantana_intrebarea",
+          "text": "Acum spune-mi cine ești și unde mergi. Vorbește tare, că de-aici abia te aud.",
+          "id": "fantana_intrebarea"
+        },
+        {
+          "speaker": "Fiul craiului",
+          "expression": "uneasy",
+          "listener": "span",
+          "listener_expression": "press",
+          "voice_id": "fantana_marturia",
+          "text": "Sunt fiul craiului. M-a trimis tata la fratele lui, Împăratul Verde. Am o scrisoare pentru el. Deschizi?",
+          "id": "fantana_marturia"
+        },
+        {
+          "speaker": "Spânul",
+          "expression": "press",
+          "listener": "harap",
+          "listener_expression": "uneasy",
+          "voice_id": "fantana_conditia",
+          "text": "Întâi îmi juri că mă asculți în toate. Ai să-mi fii slugă până mori și învii. Eu am să intru la curte în locul tău. Nimănui să nu-i spui ce s-a petrecut între noi.",
+          "choices": [
+            {
+              "label": "Urmărește ce ia Spânul",
+              "feedback": "Îl auzi cerând scrisoarea tatălui tău. O va folosi ca să intre la curte în locul tău.",
+              "observation": "Cu scrisoarea luată fiului de crai, Spânul își susține identitatea falsă în fața Împăratului Verde.",
+              "source": "Basmul, PDF p. 16: după jurământ, Spânul ia cartea, banii și armele. Cererea mai devreme în dialog este adaptată.",
+              "id": "fantana_conditia_1"
+            },
+            {
+              "label": "Reține condiția jurământului",
+              "feedback": "Rămâi cu mâna pe treaptă. Cum ai putea să scapi dacă slujirea se încheie abia după ce mori și învii?",
+              "observation": "Jurământul durează până la moartea și învierea eroului. Condiția pregătește întoarcerea lui la numele și locul care i se cuvin.",
+              "source": "Basmul, PDF p. 16: Spânul cere supunere până la moarte și înviere și pecetluiește jurământul cu paloșul.",
+              "id": "fantana_conditia_2"
+            }
+          ],
+          "id": "fantana_conditia"
+        },
+        {
+          "speaker": "Spânul",
+          "expression": "press",
+          "listener": "harap",
+          "listener_expression": "resolute",
+          "voice_id": "fantana_ultimatum",
+          "text": "Jură acum, cât mai sunt aici.",
+          "id": "fantana_ultimatum"
+        },
+        {
+          "speaker": "Fiul craiului",
+          "expression": "resolute",
+          "listener": "span",
+          "listener_expression": "press",
+          "voice_id": "fantana_juramant",
+          "text": "Jur. Dă capacul la o parte.",
+          "id": "fantana_juramant"
+        },
+        {
+          "voice_id": "fantana_pecete",
+          "text": "Spânul îți ia scrisoarea, banii și armele. Abia apoi te scoate și îți întinde paloșul să-i săruți lama, ca să pecetluiești jurământul. Te-a legat și cu porunca tăcerii: dacă spui cuiva ce s-a petrecut la fântână, te omoară.",
+          "id": "fantana_pecete"
+        },
+        {
+          "speaker": "Spânul",
+          "expression": "press",
+          "listener": "harap",
+          "listener_expression": "resolute",
+          "voice_id": "fantana_numele",
+          "text": "Când ajungem la curte, eu sunt nepotul împăratului. Tu stai cu caii. Și când te strig Harap-Alb, să răspunzi.",
+          "id": "fantana_numele"
+        }
+      ],
+      "notes": [
+        "fantana",
+        "spanul"
+      ]
+    },
+    {
+      "id": "curte",
+      "title": "Curtea Împăratului Verde",
+      "art": "curte",
+      "portrait": "span",
+      "pages": "17–20",
+      "beats": [
+        {
+          "text": "Verde citește scrisoarea și îl prezintă curții pe Spân drept nepotul său. Spânul îți trage o palmă și te trimite la grajd. Fetele împăratului îl mustră. De atunci se întreabă între ele care din voi le seamănă mai mult.",
+          "id": "curte_1"
+        },
+        {
+          "speaker": "Spânul",
+          "text": "Ia uită-te la sălățile din farfuria mea! Unchiul zice că un singur pădurar cutează să le culeagă din Grădina Ursului. Eu am pus rămășag că tu îmi aduci o sarcină întreagă. Hai, pornește!",
+          "choices": [
+            {
+              "label": "Ascultă ce spune Împăratul Verde despre grădină",
+              "feedback": "Împăratul știe cât e de primejdioasă. Porunca devine o probă, iar Spânul riscă viața eroului.",
+              "id": "curte_2_1"
+            },
+            {
+              "label": "Mergi la cal",
+              "feedback": "Calul este primul sprijin la care apelează Harap-Alb. El îl va duce la Sfânta Duminică.",
+              "id": "curte_2_2"
+            }
+          ],
+          "id": "curte_2"
+        },
+        {
+          "text": "În grajd îți treci mâna peste coama calului. Lui îi poți spune tot. Te lasă să urci și pornește la pas până ieșiți din văzul curții. Abia atunci își ia zborul.",
+          "id": "curte_3"
+        }
+      ]
+    },
+    {
+      "id": "ostrov",
+      "title": "Ostrov",
+      "art": "ostrov",
+      "portrait": "sfanta",
+      "pages": "20–21",
+      "beats": [
+        {
+          "text": "Calul coboară pe o insulă, lângă o casă cu acoperiș de mușchi. Te întâmpină bătrâna căreia i-ai dat un ban acasă. Aceeași privire. Îți spune cine e, Sfânta Duminică, și te poftește înăuntru.",
+          "id": "ostrov_1"
+        },
+        {
+          "speaker": "Sfânta Duminică",
+          "expression": "listening",
+          "listener": "harap",
+          "text": "Ai ajuns la mine, Harap-Alb. Ia loc și spune-mi cum a fost la curte.",
+          "id": "ostrov_2"
+        },
+        {
+          "speaker": "Sfânta Duminică",
+          "expression": "demonstrate",
+          "listener": "harap",
+          "text": "Mai ai pielea de la tatăl tău? Pune-o pe umeri înainte să pleci. Dacă se ridică ursul și vine după tine, aruncă-i pielea și fugi încoace.",
+          "choices": [
+            {
+              "label": "Unde ai primit pielea?",
+              "feedback": "La pod, după ce ai trecut proba craiului. Darul de atunci va rezolva primejdia de acum.",
+              "id": "ostrov_3_1"
+            },
+            {
+              "label": "De ce te ajută Sfânta Duminică?",
+              "feedback": "Ea leagă ajutorul de milostenia de la început. O faptă mică are urmări după plecarea de acasă.",
+              "id": "ostrov_3_2"
+            }
+          ],
+          "id": "ostrov_3"
+        },
+        {
+          "text": "Sfânta Duminică toarnă în fântâna ursului o fiertură de somnoroasă, lapte și miere. La miezul nopții vine să te trezească. Ursul a adormit. Îți tragi pielea pe umeri și ieși.",
+          "id": "ostrov_4"
+        }
+      ],
+      "notes": [
+        "sfanta"
+      ]
+    },
+    {
+      "id": "gradina",
+      "title": "Grădina Ursului",
+      "art": "gradina",
+      "portrait": "harap",
+      "pages": "21–22",
+      "beats": [
+        {
+          "text": "Ursul s-a culcat lângă fântână. Din locul tău îi vezi spinarea urcând și coborând. Sălățile sunt ceva mai încolo. Te oprești o clipă înainte să intri în grădină.",
+          "id": "gradina_1"
+        }
+      ],
+      "notes": [
+        "proba"
+      ]
+    },
+    {
+      "id": "ostrov-cerb",
+      "title": "Din nou pe ostrov",
+      "art": "ostrov",
+      "portrait": "sfanta",
+      "pages": "22–26",
+      "beats": [
+        {
+          "art": "curte",
+          "text": "Trec câteva zile. Împăratul îi arată Spânului niște nestemate și-i spune că un cerb poartă altele și mai mari. Spânul te trimite după pielea și capul lui, cu toate pietrele la loc.",
+          "id": "ostrov-cerb_1"
+        },
+        {
+          "text": "Calul te aduce iar la casa cu mușchi. Sfânta Duminică iese în prag. Când îi spui ce ți s-a poruncit, îți face loc lângă ea să te așezi.",
+          "id": "ostrov-cerb_2"
+        },
+        {
+          "speaker": "Sfânta Duminică",
+          "listener": "harap",
+          "text": "Mai rabdă, fătul meu. Dacă vei ajunge tu în locul celor puternici, adu-ți aminte cum e să stai la mâna altuia.",
+          "choices": [
+            {
+              "label": "Urmărește ce face Spânul cu puterea lui",
+              "feedback": "Spânul folosește ascultarea impusă prin jurământ ca să trimită din nou eroul în primejdie.",
+              "id": "ostrov-cerb_3_1"
+            },
+            {
+              "label": "Gândește-te la sfatul Sfintei Duminici",
+              "feedback": "Din necazul de acum, Harap-Alb poate învăța să-i asculte pe cei asupriți când va avea el puterea de a judeca.",
+              "id": "ostrov-cerb_3_2"
+            }
+          ],
+          "id": "ostrov-cerb_3"
+        },
+        {
+          "speaker": "Sfânta Duminică",
+          "listener": "harap",
+          "text": "Ține sabia și obrăzarul lui Statu-Palmă-Barbă-Cot. La cântatul cocoșilor mergem la izvor. De acolo, ai să lucrezi tu.",
+          "id": "ostrov-cerb_4"
+        }
+      ],
+      "notes": [
+        "putere"
+      ]
+    },
+    {
+      "id": "cerb",
+      "title": "Pădurea Cerbului",
+      "art": "cerb-codru",
+      "portrait": "harap",
+      "pages": "26–30",
+      "beats": [
+        {
+          "text": "Lângă izvor sapi cu Sfânta Duminică o groapă cât un om. Înainte să plece, îți spune să urmărești cerbul după sunet. Când îl auzi sforăind, abia atunci poți ieși.",
+          "id": "cerb_1"
+        },
+        {
+          "art": "cerb-asteptare",
+          "text": "La amiază, cerbul vine la apă. Scurmă pământul de trei ori, se culcă și ține ochii deschiși. Sub obrăzar îți auzi respirația. Apoi începe să sforăie.",
+          "id": "cerb_2"
+        },
+        {
+          "text": "Dintr-o singură lovitură de sabie îi retezi capul și te arunci înapoi în groapă. Sângele se scurge după tine, până aproape să te înece. Simți cum ți se încleștează degetele pe mâner. Din iarbă, capul cerbului te strigă pe nume.",
+          "id": "cerb_3",
+          "art": "ascunzatoare",
+          "soundscape": "still"
+        },
+        {
+          "art": "ascunzatoare",
+          "text": "„Ieși numai oleacă să te văd!” Îți făgăduiește toată comoara. Dar Sfânta Duminică te-a prevenit. Până la asfințit, o singură privire a lui te poate ucide.",
+          "choices": [
+            {
+              "label": "Ascultă din ascunzătoare",
+              "feedback": "Eroul aude chemarea și rămâne ascuns până la asfințit. Reușita depinde de răbdare și după lovitură.",
+              "id": "cerb_4_1"
+            },
+            {
+              "label": "Judecă promisiunea cerbului",
+              "feedback": "Cerbul condiționează darul de o privire. Promisiunea e mijlocul prin care încearcă să-l facă pe erou să se arate.",
+              "id": "cerb_4_2"
+            }
+          ],
+          "id": "cerb_4",
+          "soundscape": "still",
+          "choice_in_footer": true
+        },
+        {
+          "text": "După asfințit se face liniște. Iei pielea și capul cu pietrele la loc și treci pe la Sfânta Duminică. Piatra din frunte luminează drumul. Crai și împărați îți oferă averi ca să le lași nestematele, dar îți urmezi calea spre curtea lui Verde.",
+          "id": "cerb_5"
+        },
+        {
+          "art": "curte",
+          "text": "Îi dai Spânului ce ți-a cerut. Împăratul spune că pe un om așa de vrednic l-ar pune la masă cu el. Spânul îl întrerupe. Ești sluga lui, zice, și atât.",
+          "id": "cerb_6"
+        }
+      ],
+      "notes": [
+        "rabdare"
+      ]
+    },
+    {
+      "id": "ospat",
+      "title": "Ospățul de la curte",
+      "art": "ospat",
+      "pages": "30–33",
+      "beats": [
+        {
+          "text": "La rugămintea fetelor lui Verde, Spânul te lasă să slujești la ospăț. Îți arată tăișul paloșului. Să stai în spatele lui, cu ochii în pământ! Deodată, o pasăre măiastră bate în geam.",
+          "id": "ospat_1"
+        },
+        {
+          "speaker": "Pasărea măiastră",
+          "text": "Vă merge bine la masă. Dar de fata Împăratului Roș ați uitat cu totul?",
+          "id": "ospat_2"
+        },
+        {
+          "text": "Mesenii amuțesc. Unii spun că fata însăși a venit în chip de pasăre. Alții o cred trimisă să-i iscodească. Adevărul nu-l știe nimeni. Ție îți scapă un zâmbet. Tocmai atunci se întoarce Spânul.",
+          "id": "ospat_3"
+        },
+        {
+          "speaker": "Spânul",
+          "actor": "span",
+          "side": "left",
+          "expression": "press",
+          "listener": "harap",
+          "listener_expression": "uneasy",
+          "text": "Te-a pufnit râsul, Harap-Alb? Lasă slujba de la masă și pornește. Să mi-o aduci pe fata Împăratului Roș.",
+          "id": "ospat_4"
+        },
+        {
+          "speaker": "Harap-Alb",
+          "actor": "harap",
+          "expression": "uneasy",
+          "art": "prolog-cal",
+          "text": "Întâi Spânul, acum omul roș… De amândoi mi-a zis tata să mă feresc. Unde să-l caut pe împăratul ăsta, căluțule?",
+          "id": "ospat_5"
+        },
+        {
+          "speaker": "Calul",
+          "art": "prolog-cal",
+          "text": "Pe-acolo am mai fost, cu tatăl tău. Încalecă, stăpâne! Să vadă și Spânul cum ne luăm zborul!",
+          "id": "ospat_6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "pod-furnici",
+      "title": "Podul furnicilor",
+      "art": "pod-furnici",
+      "pages": "34",
+      "beats": [
+        {
+          "cue": "water",
+          "text": "În urma voastră s-au risipit norii. În față, apa bate în stâlpii unui pod. Pe scânduri trece o nuntă de furnici. Chiar și o singură copită ar strivi o mulțime.",
+          "id": "pod-furnici_1"
+        },
+        {
+          "speaker": "Harap-Alb",
+          "actor": "harap",
+          "expression": "uneasy",
+          "text": "Dacă luăm podul, le călcăm. Dacă trecem prin apă, ne poate lua curentul. Ce cântărește mai greu?",
+          "choices": [
+            {
+              "label": "Uită-te la alaiul de pe pod",
+              "feedback": "Te dai jos din șa și vezi cât de îngust e locul pe lângă ele. Nu poți trece calul pe acolo fără să le strivești.",
+              "observation": "Eroul ia în serios primejdia pentru furnici, deși drumul sigur pentru el trece peste pod.",
+              "id": "pod-furnici_2_1"
+            },
+            {
+              "label": "Privește apa de lângă mal",
+              "feedback": "Apa duce crengi la vale. Trecerea te poate pune în primejdie, dar lasă alaiul să treacă întreg.",
+              "observation": "Harap-Alb alege să-și asume un risc pentru a cruța alaiul. Gestul îi aduce un ajutor pe care nu-l aștepta.",
+              "id": "pod-furnici_2_2"
+            }
+          ],
+          "id": "pod-furnici_2"
+        },
+        {
+          "text": "Îți strângi genunchii pe lângă șa și intri cu calul în râu. Înotați până pe malul celălalt, iar nunta își vede de drum.",
+          "id": "pod-furnici_3",
+          "art": "trecere-rau",
+          "cue": "water"
+        },
+        {
+          "speaker": "Furnica zburătoare",
+          "listener": "harap",
+          "text": "Ne-ai lăsat podul și veselia. Ia aripa asta. Când vei avea nevoie de noi, aprinde-o. Venim toate.",
+          "id": "pod-furnici_4"
+        },
+        {
+          "text": "Învelești aripa într-o bucată de pânză și o strecori între lucrurile uscate. Calul scutură apa din coamă și porniți mai departe.",
+          "id": "pod-furnici_5"
+        }
+      ],
+      "notes": [
+        "furnici"
+      ]
+    },
+    {
+      "id": "poiana-albine",
+      "title": "Poiana albinelor",
+      "art": "poiana-albine",
+      "pages": "34–35",
+      "beats": [
+        {
+          "text": "Auzi un bâzâit înăbușit. Deasupra poienii se învârte un roi care n-are unde să se așeze. Îți întorci pălăria cu gura în sus, o lași în iarbă și te dai la o parte.",
+          "id": "poiana-albine_1"
+        },
+        {
+          "speaker": "Harap-Alb",
+          "actor": "harap",
+          "expression": "resolute",
+          "text": "S-au strâns toate în pălărie. Pânza însă li se udă la prima ploaie. Mai caut ceva prin poiană.",
+          "choices": [
+            {
+              "label": "Cercetează bușteanul scorburos",
+              "feedback": "Lemnul se scobește ușor. Poți lăsa o intrare mică prin care roiul să aibă loc să vină și să plece.",
+              "observation": "Pălăria ajută pe moment. Harap-Alb rămâne și lucrează la un adăpost pe care roiul îl poate folosi mai departe.",
+              "id": "poiana-albine_2_1"
+            },
+            {
+              "label": "Uită-te după frunze și ierburi",
+              "feedback": "Frunzele late pot ține ploaia departe. Ierburile mirositoare pregătesc scorbura în care vei muta albinele.",
+              "observation": "Harap-Alb potrivește adăpostul la nevoile albinelor. Îl pregătește cu plante și îl acoperă înainte să plece.",
+              "id": "poiana-albine_2_2"
+            }
+          ],
+          "id": "poiana-albine_2"
+        },
+        {
+          "text": "Scobești bușteanul, îi faci urdiniș și îl freci cu ierburi. Muți roiul din pălărie în scorbură și așezi deasupra frunze late. La intrare se aud primele albine.",
+          "id": "poiana-albine_3"
+        },
+        {
+          "speaker": "Crăiasa albinelor",
+          "listener": "harap",
+          "text": "Te-ai ostenit să ne faci adăpost. Ia aripa mea. Când vei avea nevoie de mine, aprinde-o și am să vin.",
+          "id": "poiana-albine_4"
+        },
+        {
+          "text": "Înfășori cele două aripi în aceeași pânză. La nevoie, vei putea chema furnicile și albinele, iar acum drumul spre Împăratul Roș intră din nou în codru.",
+          "id": "poiana-albine_5"
+        }
+      ],
+      "notes": [
+        "albine"
+      ]
+    },
+    {
+      "id": "gerila",
+      "title": "Gerilă la marginea codrului",
+      "art": "gerila",
+      "pages": "35–36",
+      "beats": [
+        {
+          "text": "La poalele codrului arde un munte de lemne. Un om cu urechi clăpăuge și buze cât toate zilele dârdâie lângă foc. Unde suflă, se pune promoroacă. Ți-au crescut țurțuri la gură și tot te pufnește râsul.",
+          "id": "gerila_1"
+        },
+        {
+          "id": "gerila-nume",
+          "speaker": "Harap-Alb",
+          "text": "Măi, tu trebuie să fii Gerilă! Păi lângă tine îngheață și focul!",
+          "art": "gerila"
+        },
+        {
+          "text": "Râzi tu, râzi, Harap-Alb. Dar unde mergi, fără mine n-ai să poți face nimica.",
+          "id": "gerila_2",
+          "speaker": "Gerilă"
+        },
+        {
+          "text": "Hai și tu cu mine, dacă vrei. De-abia te-i mai încălzi mergând!",
+          "id": "gerila_3",
+          "speaker": "Harap-Alb"
+        }
+      ],
+      "soundscape": "forest"
+    },
+    {
+      "id": "flamanzila",
+      "title": "Flămânzilă și brazdele",
+      "art": "flamanzila",
+      "pages": "36",
+      "beats": [
+        {
+          "text": "Pe câmp ară douăzeci și patru de pluguri. În urma lor, un om mănâncă brazdele și tot strigă că moare de foame. Îți vine să râzi când îl auzi și îl numești Flămânzilă.",
+          "id": "flamanzila_1"
+        },
+        {
+          "text": "Eu crap de foame aici și tu râzi. Dar ai să vezi ce folos îți voi fi unde te duci.",
+          "id": "flamanzila_2",
+          "speaker": "Flămânzilă"
+        },
+        {
+          "text": "Hai și tu cu noi, că doar n-am să te duc în spinare!",
+          "id": "flamanzila_3",
+          "speaker": "Harap-Alb"
+        }
+      ]
+    },
+    {
+      "id": "setila",
+      "title": "Setilă și iazurile",
+      "art": "setila",
+      "pages": "36–37",
+      "beats": [
+        {
+          "text": "Un om a sorbit apa din douăzeci și patru de iazuri și dintr-o gârlă cu mori, dar strigă că i se usucă gâtul. Îl numești Setilă. Când îți răspunde, apa îi țâșnește prin nări și urechi.",
+          "id": "setila_1"
+        },
+        {
+          "text": "Degeaba mă privești așa. La treaba care te așteaptă, îți poate prinde bine unul ca mine.",
+          "id": "setila_2",
+          "speaker": "Setilă"
+        },
+        {
+          "text": "Hai, Setilă, lasă și morile să umble! De când te așteaptă broaștele să pleci!",
+          "id": "setila_3",
+          "speaker": "Harap-Alb"
+        }
+      ],
+      "soundscape": "water"
+    },
+    {
+      "id": "ochila",
+      "title": "Ochilă vede cu ochiul închis",
+      "art": "ochila",
+      "pages": "37–38",
+      "beats": [
+        {
+          "text": "Un om are un singur ochi în frunte. Când îl deschide se lovește de ce are în față. Când îl închide, începe să spună ce se ascunde sub pământ și dincolo de zare.",
+          "id": "ochila_1"
+        },
+        {
+          "text": "Văd cum crește iarba sub pământ. Văd copacii cu vârful în jos. Și mai văd niște guri căscate care se uită la mine. Ei, de ce vă mirați atâta?",
+          "id": "ochila_2",
+          "speaker": "Ochilă"
+        },
+        {
+          "text": "Îți acoperi gura cu palma. Râzi și parcă ți-e și milă. Îl poftești și pe Ochilă cu voi. Acum sunteți cinci.",
+          "id": "ochila_3"
+        }
+      ]
+    },
+    {
+      "id": "pasarila",
+      "title": "Păsări-Lăți-Lungilă",
+      "art": "pasarila",
+      "pages": "38–40",
+      "beats": [
+        {
+          "text": "La lizieră, un arcaș se lățește de parcă ar cuprinde pământul în brațe, apoi se lungește după păsările din zbor. Ți se face milă de păsări. Îi zici Păsări-Lăți-Lungilă, după meșteșugul lui.",
+          "id": "pasarila_1"
+        },
+        {
+          "text": "Fata lui Roș se poate preface în pasăre. Dacă zboară, ai să vezi cât de departe trebuie să ajungi ca s-o prinzi.",
+          "id": "pasarila_2",
+          "speaker": "Păsări-Lăți-Lungilă"
+        },
+        {
+          "text": "Îl poftești și pe arcaș. Mergeți de-acum șase, părtași și la pagubă, și la câștig. În urma voastră, peștii se zbat pe uscat, iar păsările se împrăștie care încotro.",
+          "id": "pasarila_3"
+        }
+      ],
+      "soundscape": "forest"
+    },
+    {
+      "id": "solie-ros",
+      "title": "Solia la Împăratul Roș",
+      "art": "curte-ros",
+      "pages": "40–41",
+      "beats": [
+        {
+          "text": "Intrați toți șase în ograda Împăratului Roș. În urma ta, haine ferfeniță și obiele târându-se prin praf. Faci o plecăciune. Ai venit să-i ceri fata pentru cel ce se dă drept nepotul lui Verde.",
+          "id": "solie-ros_1"
+        },
+        {
+          "text": "Mai este vreme pentru răspuns. Omul meu vă va arăta unde să dormiți.",
+          "id": "solie-ros_2",
+          "speaker": "Împăratul Roș",
+          "art": "imparatul-ros"
+        },
+        {
+          "text": "Împăratul îl cheamă pe credinciosul său deoparte și îi poruncește să încingă casa de aramă. Acolo au pierit și alți pețitori. Când se lasă seara, slujitorul vă poftește la culcare.",
+          "id": "solie-ros_3",
+          "art": "imparatul-ros"
+        }
+      ],
+      "soundscape": "interior"
+    },
+    {
+      "id": "casa-arama",
+      "title": "Casa de aramă",
+      "art": "casa-arama",
+      "pages": "41–45",
+      "beats": [
+        {
+          "text": "Casa de aramă lucește ca jăraticul. Gerilă vă oprește în prag. Suflă o dată, de două ori, de trei ori. Abia acum e numai bine de dormit. Intrați. Afară, cheia se răsucește în broască.",
+          "id": "casa-arama_1"
+        },
+        {
+          "text": "Pentru mine era numai bună cum era! Acuș voi vă lăfăiți la căldurică și eu crap de frig!",
+          "id": "casa-arama_2",
+          "speaker": "Gerilă",
+          "cue": "slam"
+        },
+        {
+          "id": "casa-cearta",
+          "speaker": "Flămânzilă",
+          "text": "Tare-mi ești drag, măi Buzilă! Te-aș vârî în sân, dar nu încapi de urechi.",
+          "art": "casa-arama"
+        },
+        {
+          "text": "Se supără Gerilă și trântește pe pereți o brumă de trei palme. Vă clănțăne dinții. Acum râde el! Tot el vă îndeamnă să lăsați gâlceava și să rămâneți prieteni.",
+          "id": "casa-arama_3"
+        },
+        {
+          "text": "Dimineața, credinciosul vine să măture scrumul. Găsește casa înghețată și aude șase oameni cerând să li se deschidă. Roș vine cu slujitori. Sparg gheața și toarnă apă fierbinte pe la țâțâni, până se deschide ușa.",
+          "id": "casa-arama_4",
+          "art": "casa-gheata",
+          "soundscape": "still",
+          "cue": "wood"
+        },
+        {
+          "text": "Ce arată cele două răciri despre Gerilă?",
+          "id": "casa-arama_5",
+          "choices": [
+            {
+              "label": "Puterea lui poate salva și supăra",
+              "feedback": "Răcește arama ca să intre cu toții vii. Bruma dinăuntru vine mai târziu, din ceartă.",
+              "observation": "Ajutorul lui Gerilă și necazul pe care îl face vin din aceeași putere.",
+              "source": "Basmul, PDF pp. 41–45. Replica și opțiunile sunt adaptări de joc.",
+              "id": "casa-arama_5_1"
+            },
+            {
+              "label": "Gerilă răcorește casa o singură dată",
+              "feedback": "Urmărește ce se întâmplă înainte de intrare și apoi înăuntru: mai întâi deschide trecerea, mai târziu îi face pe ceilalți să tremure.",
+              "observation": "Cele două răciri își au rosturi diferite: salvarea și riposta.",
+              "source": "Basmul, PDF pp. 41–45. Replica și opțiunile sunt adaptări de joc.",
+              "id": "casa-arama_5_2"
+            }
+          ],
+          "art": "casa-gheata",
+          "soundscape": "still",
+          "choice_in_footer": true
+        }
+      ],
+      "soundscape": "night"
+    },
+    {
+      "id": "ospat-ros",
+      "title": "Ospățul Împăratului Roș",
+      "art": "ospat-ros",
+      "pages": "45–48",
+      "beats": [
+        {
+          "text": "Roș vă amenință că dați de belea dacă nu dovediți tot ce pune înainte. Slujitorii aduc douăsprezece care cu pâine, douăsprezece vite fripte și douăsprezece buți cu vin.",
+          "id": "ospat-ros_1"
+        },
+        {
+          "text": "Gustați voi întâi. După aceea rămâne treaba noastră.",
+          "id": "ospat-ros_2",
+          "speaker": "Flămânzilă"
+        },
+        {
+          "text": "După ce te saturi, abia se cunoaște că ați mâncat. Flămânzilă golește grămezile de pâine și carne. Setilă soarbe vinul din buți. Cei doi sunt încă flămânzi și însetați.",
+          "id": "ospat-ros_3",
+          "soundscape": "road"
+        },
+        {
+          "text": "Zboară ciolane și doage de butoi. Roș iese la larmă și își pune mâinile în cap. Îi ceri iarăși fata. „A veni ea și vremea aceea, voinice…”",
+          "id": "ospat-ros_4",
+          "art": "ospat-urmari"
+        }
+      ],
+      "soundscape": "interior"
+    },
+    {
+      "id": "mac-nisip",
+      "title": "Macul și nisipul",
+      "art": "imparatul-ros",
+      "pages": "48–50",
+      "beats": [
+        {
+          "text": "Împăratul vă arată două măsuri, una cu mac și una cu nisip. Le amestecă. Dacă în zori găsește un singur fir rătăcit, vă pierdeți capetele.",
+          "id": "mac-nisip_1"
+        },
+        {
+          "text": "De văzut, văd și pe întuneric care-i mac și care-i nisip. Dar să le aleg fir cu fir până-n zori? Aici îți trebuie iuțeală și gură de furnică!",
+          "id": "mac-nisip_2",
+          "speaker": "Ochilă",
+          "choices": [
+            {
+              "label": "Cheamă furnicile cu aripa primită la pod",
+              "feedback": "Aripa furnicii e legată de nunta pe care ai cruțat-o. Observația lui Ochilă spune de ce vă trebuie ajutorul lor.",
+              "observation": "La mac, vederea lui Ochilă identifică problema, iar furnicile o rezolvă.",
+              "source": "Basmul, PDF pp. 48–50. Replica și opțiunile sunt adaptări de joc.",
+              "id": "mac-nisip_2_1"
+            },
+            {
+              "label": "Încearcă să separi doar cu ajutorul lui Ochilă",
+              "feedback": "Ochilă vede boabele, dar spune că nu le poate strânge pe toate la timp. Îți amintești aripa primită la pod.",
+              "observation": "A distinge boabele și a le separa înainte de zori sunt două lucruri diferite.",
+              "source": "Basmul, PDF pp. 48–50. Replica și opțiunile sunt adaptări de joc.",
+              "id": "mac-nisip_2_2"
+            }
+          ],
+          "art": "curte-ros",
+          "choice_in_footer": true
+        },
+        {
+          "text": "Aprinzi aripa furnicii pe care ai primit-o după ce ai cruțat nunta de pe pod. Furnicile se adună și despart macul de nisip. Câteva îl trezesc pe Roș pe când se luminează. Când vine să verifice, nu găsește un singur fir pus greșit.",
+          "id": "mac-nisip_3",
+          "art": "mac-nisip",
+          "soundscape": "still"
+        }
+      ],
+      "soundscape": "night"
+    },
+    {
+      "id": "straja-ros",
+      "title": "Straja și fata prefăcută în pasăre",
+      "art": "straja",
+      "pages": "50–52",
+      "beats": [
+        {
+          "text": "Porunca următoare e să păziți fata peste noapte. Tu te așezi la ușa ei, iar ceilalți se înșiră până la poartă. Fata se preface într-o păsărică și zboară pe lângă străji.",
+          "id": "straja-ros_1",
+          "cue": "breath"
+        },
+        {
+          "text": "Eu am văzut-o. Păsărilă, vino! E ascunsă sub umbra iepurelui.",
+          "id": "straja-ros_2",
+          "speaker": "Ochilă"
+        },
+        {
+          "text": "Păsărilă întinde mâna. Zbrr! Pasărea se ascunde după o stâncă, în vârful muntelui. De acolo, după lună! Ochilă îi arată locul. Păsărilă cuprinde luna în brațe și prinde pasărea de coadă.",
+          "id": "straja-ros_3",
+          "art": "luna"
+        },
+        {
+          "text": "Ea redevine fată și cere să fie cruțată. Cei doi o readuc la odaie înainte ca Roș să vină. Îi întâmpini cu capul plecat și le mulțumești.",
+          "id": "straja-ros_4",
+          "art": "curte-ros"
+        },
+        {
+          "text": "Cui îi datorezi întoarcerea fetei?",
+          "id": "straja-ros_5",
+          "choices": [
+            {
+              "label": "Lui Ochilă și lui Păsări-Lăți-Lungilă",
+              "feedback": "Unul o vede când trece nevăzută și îi arată ascunzătorile. Celălalt ajunge până la ea.",
+              "observation": "Puterea de a vedea și puterea de a ajunge se completează în strajă.",
+              "source": "Basmul, PDF pp. 50–52. Replica și opțiunile sunt adaptări de joc.",
+              "id": "straja-ros_5_1"
+            },
+            {
+              "label": "Doar celui care o prinde",
+              "feedback": "Fără Ochilă, Păsărilă n-ar fi știut că a fugit sau unde să întindă brațul.",
+              "observation": "Prinderea e ultimul gest. Urmărirea începe de fiecare dată cu indiciul dat de Ochilă.",
+              "source": "Basmul, PDF pp. 50–52. Replica și opțiunile sunt adaptări de joc.",
+              "id": "straja-ros_5_2"
+            }
+          ],
+          "art": "luna",
+          "choice_in_footer": true
+        }
+      ],
+      "soundscape": "night"
+    },
+    {
+      "id": "naframa-ros",
+      "title": "Cele două fete și năframa",
+      "art": "fetele",
+      "pages": "52–54",
+      "beats": [
+        {
+          "text": "„Mai am o fată, luată de suflet”, îți spune Roș. „Dacă o recunoști pe a mea, poți s-o iei.” Le-a pieptănat și le-a îmbrăcat la fel. Până și la statură se potrivesc.",
+          "id": "naframa-ros_1"
+        },
+        {
+          "text": "Te dai un pas în lături și aprinzi a doua aripă, cea dată de crăiasa albinelor pentru adăpostul din Poiană. Albina vine la umărul tău.",
+          "id": "naframa-ros_2",
+          "art": "albina",
+          "soundscape": "still"
+        },
+        {
+          "text": "Intră fără teamă. Uită-te bine la fete. Cea care se apără cu năframa e fata împăratului.",
+          "id": "naframa-ros_3",
+          "speaker": "Crăiasa albinelor",
+          "art": "albina",
+          "soundscape": "still"
+        },
+        {
+          "text": "Stai drept ca lumânarea. Albina își ia zborul de pe umărul tău și atinge un obraz. Una dintre fete tresare și țipă. Pentru o clipă, în aer flutură o pânză albă.",
+          "id": "naframa-ros_4",
+          "art": "naframa",
+          "soundscape": "still"
+        },
+        {
+          "text": "Ce îți arată care este fata împăratului?",
+          "id": "naframa-ros_5",
+          "choices": [
+            {
+              "label": "Gestul năframei",
+              "feedback": "Ai urmărit de unde a pornit reacția: crăiasa s-a așezat pe obraz, iar fata a ridicat năframa.",
+              "observation": "Adăpostul pregătit în Poiană i-a adus eroului aripa. Crăiasa provoacă gestul care o deosebește pe fată.",
+              "source": "Basmul, PDF pp. 52–54. Replica și opțiunile sunt adaptări de joc.",
+              "id": "naframa-ros_5_1"
+            },
+            {
+              "label": "Frumusețea uneia dintre fete",
+              "feedback": "Roș le-a făcut să pară la fel. Urmărește mâna cu năframa și ce s-a întâmplat chiar înainte să se ridice.",
+              "observation": "Înfățișarea nu oferă dovada. Contează atingerea obrazului și reacția care urmează.",
+              "source": "Basmul, PDF pp. 52–54. Replica și opțiunile sunt adaptări de joc.",
+              "id": "naframa-ros_5_2"
+            }
+          ],
+          "art": "naframa",
+          "soundscape": "still",
+          "choice_in_footer": true
+        },
+        {
+          "text": "O iei de mână pe cea care a ridicat năframa. Roș își dă învoirea. Te și vezi pornit la drum, dar fata ia o turturică în brațe și îi șoptește ceva. Mai ai o încercare, de data asta de la ea.",
+          "id": "naframa-ros_6",
+          "art": "curte-ros"
+        }
+      ],
+      "soundscape": "interior"
+    },
+    {
+      "id": "turturica",
+      "title": "Calul și turturica la munți",
+      "art": "turturica",
+      "pages": "54–55",
+      "beats": [
+        {
+          "text": "Calul tău și turturica mea să aducă trei smicele de măr dulce, apă vie și apă moartă de unde se bat munții în capete. Dacă se întoarce calul întâi, merg cu tine. Dacă vine turturica întâi, rămân aici.",
+          "id": "turturica_1",
+          "speaker": "Fata Împăratului Roș"
+        },
+        {
+          "text": "La amiază, munții se odihnesc o clipă. Turturica ajunge prima și ia mlădițele și apele. La poartă, calul îi taie calea. O roagă să i le dea și să se întoarcă după altele. Ea șovăie. El i le ia cu sila.",
+          "id": "turturica_2",
+          "soundscape": "night"
+        },
+        {
+          "text": "Calul se întoarce primul cu lucrurile. Când sosește turturica, fata o trimite la Împăratul Verde să vestească sosirea. Îi cere binecuvântarea tatălui, apoi încalecă și pleacă împreună cu voi.",
+          "id": "turturica_3",
+          "art": "curte-ros"
+        }
+      ]
+    },
+    {
+      "id": "ramas-bun",
+      "title": "Drumul înapoi spre Verde",
+      "art": "despartire",
+      "pages": "55–57",
+      "beats": [
+        {
+          "text": "Harap-Alb, mergi sănătos! De-am fost răi, tu ne iartă, că și răul câteodată prinde bine la ceva.",
+          "id": "ramas-bun_1",
+          "speaker": "Cei cinci tovarăși"
+        },
+        {
+          "text": "Le mulțumești și porniți mai departe doar voi doi. Fata zâmbește. Îi furi o privire și o surprinzi uitându-se la tine. Cum să o duci Spânului? Ai vrea să țină drumul o viață. Și iată că ziua trece cât un ceas.",
+          "id": "ramas-bun_2",
+          "art": "dor"
+        },
+        {
+          "text": "La Verde, turturica a adus vestea. Împăratul poruncește să fiți întâmpinați, iar Spânul se gândește la răzbunare.",
+          "id": "ramas-bun_3",
+          "art": "curte",
+          "soundscape": "night"
+        }
+      ],
+      "soundscape": "forest"
+    },
+    {
+      "id": "demascarea",
+      "title": "Adevăratul nepot",
+      "art": "demascarea",
+      "pages": "57",
+      "beats": [
+        {
+          "text": "Spânul se apropie să o ia pe fată în brațe de pe cal. Ea îl oprește cu mâna pe piept și îl împinge înapoi.",
+          "id": "demascarea_1"
+        },
+        {
+          "text": "Lipsește dinaintea mea, Spânule! Am venit pentru Harap-Alb. El e adevăratul nepot al Împăratului Verde!",
+          "id": "demascarea_2",
+          "speaker": "Fata Împăratului Roș"
+        },
+        {
+          "text": "Verde și fetele lui încremenesc. N-ai rostit o vorbă. Spânul se repede la tine și, dintr-o singură lovitură de paloș, îți retează capul.",
+          "id": "demascarea_3",
+          "art": "manie",
+          "cue": "danger"
+        },
+        {
+          "text": "Așa pățește cine calcă jurământul!",
+          "id": "demascarea_4",
+          "speaker": "Spânul",
+          "art": "manie"
+        },
+        {
+          "text": "Calul îl înșfacă pe Spân, îl ridică în înalt și îi dă drumul. Spânul se face praf și pulbere. În curte, fata se apleacă lângă tine.",
+          "id": "demascarea_5",
+          "art": "caderea-spanului",
+          "soundscape": "silent"
+        }
+      ],
+      "soundscape": "night"
+    },
+    {
+      "id": "invierea",
+      "title": "Apa moartă și apa vie",
+      "art": "apa-vie",
+      "pages": "57–58",
+      "beats": [
+        {
+          "text": "Fata îți așază capul la loc. Cu cele trei smicele de măr dulce te înconjoară de trei ori. Toarnă apă moartă. Sângele se oprește și pielea se prinde. Te stropește cu apă vie. Tragi aer în piept.",
+          "id": "invierea_1",
+          "soundscape": "silent",
+          "cue": "water"
+        },
+        {
+          "id": "invierea-trezire",
+          "speaker": "Harap-Alb",
+          "text": "Ei, da’ din greu mai adormisem!",
+          "art": "palos"
+        },
+        {
+          "text": "Dormeai tu mult și bine, Harap-Alb, de nu eram eu!",
+          "id": "invierea_2",
+          "art": "palos",
+          "speaker": "Fata Împăratului Roș",
+          "soundscape": "still"
+        },
+        {
+          "id": "invierea-palos",
+          "speaker": "Povestitorul",
+          "text": "Fata te sărută și îți dă înapoi paloșul. Îi simți iar greutatea în palmă. Până când ai să mori și iar ai să învii, zisese Spânul. Iată că sorocul s-a împlinit.",
+          "art": "palos"
+        },
+        {
+          "text": "Îngenuncheați înaintea lui Verde și vă jurați credință unul altuia. Împăratul vă binecuvântează și vă dă împărăția.",
+          "id": "invierea_3",
+          "art": "juramant",
+          "soundscape": "forest"
+        },
+        {
+          "text": "Ce s-a schimbat de la jurământul din fântână până la cel din fața lui Verde?",
+          "id": "invierea_4",
+          "choices": [
+            {
+              "label": "Acum își jură credință unul altuia",
+              "feedback": "La fântână, Spânul controlează ieșirea. Acum cei doi își făgăduiesc credință unul altuia, iar Harap-Alb și-a redobândit paloșul.",
+              "observation": "Primul jurământ îl face slugă. Al doilea vine după eliberare și recunoașterea adevăratului statut.",
+              "source": "Basmul, PDF pp. 57–58. Replica și opțiunile sunt adaptări de joc.",
+              "id": "invierea_4_1"
+            },
+            {
+              "label": "Ambele îl obligă să slujească",
+              "feedback": "Caută cine impune primul jurământ și cine rostește al doilea. La curte, promisiunea merge în ambele sensuri.",
+              "observation": "Condiția impusă de Spân se împlinește prin moarte și înviere. Noul jurământ este reciproc.",
+              "source": "Basmul, PDF pp. 57–58. Replica și opțiunile sunt adaptări de joc.",
+              "id": "invierea_4_2"
+            }
+          ],
+          "art": "juramant",
+          "soundscape": "forest",
+          "choice_in_footer": true
+        }
+      ],
+      "notes": [
+        "deznodamant"
+      ],
+      "soundscape": "still"
+    },
+    {
+      "id": "nunta",
+      "title": "Nunta și cuvântul povestitorului",
+      "art": "nunta",
+      "pages": "58",
+      "beats": [
+        {
+          "text": "Începe nunta. La ospăț vin crăiasa furnicilor, crăiasa albinelor și crăiasa zânelor, crai și împărați. Se așază la masă și povestitorul, cu buzunarul gol.",
+          "id": "nunta_1"
+        },
+        {
+          "text": "Și a ținut veselia ani întregi, de s-au ospătat și săracii. Cine se duce acolo bea și mănâncă și acum. Iar pe la noi, cine are bani bea și mănâncă, iară cine nu, se uită și rabdă.",
+          "id": "nunta_2",
+          "speaker": "Povestitorul"
+        }
+      ],
+      "soundscape": "interior"
+    }
+  ],
+  "prologue": [
+    {
+      "title": "Scrisoarea Împăratului Verde",
+      "art": "prolog-scrisoare",
+      "text": "Ești mezinul craiului. Fratele tatălui tău, Împăratul Verde, are fete și niciun fecior. Cere prin scrisoare să-i trimită un nepot la tron. Frații tăi mai mari s-au întors de la același pod, speriați de un urs. După mustrarea tatălui intri în grădină, cu nodul în gât.",
+      "id": "prolog_1"
+    },
+    {
+      "title": "Banul din grădină",
+      "art": "milostenie",
+      "text": "O bătrână îți cere pomană. La început vrei să te lase singur. Dar ea te îndeamnă s-o asculți. Îi dai un ban. Îți spune ce să ceri de la crai și să recunoști calul după jăratic. O vezi pierind într-o învăluire albă. Te ridici. Ceri să pleci și tu.",
+      "id": "prolog-ban"
+    },
+    {
+      "title": "Calul din grajd",
+      "art": "prolog-cal",
+      "text": "Ceri calul, armele și hainele cu care a fost mire tatăl tău. De trei ori vine la jăratic aceeași gloabă și de trei ori o lovești cu frâul. Calul se scutură, întinerește și te poartă în zbor. Abia jos îți spune că ți-a întors cele trei lovituri.",
+      "id": "prolog_2"
+    },
+    {
+      "title": "Încercarea de la pod",
+      "art": "prolog-pod",
+      "text": "La pod, calul se repede spre urs. Ridici buzduganul și auzi glasul tatălui tău. El era sub piele. Ți-o lasă și te sfătuiește să asculți de cal și să te ferești de omul roș, iar mai ales de cel spân.",
+      "id": "prolog_3"
+    }
+  ],
+  "ending": [
+    "Ajungi înapoi cu sălățile în spinare. Abia la ușa Sfintei Duminici lași legătura jos. Îi mulțumești, îi săruți mâna și încaleci din nou.",
+    "La curte, îi pui sălățile Spânului în mâini. Împăratul și fetele au rămas cu ochii la tine. Spânul se întoarce spre împărat și îi spune cât de bine a făcut că te-a luat cu el."
+  ],
+  "notes": {
+    "fantana": {
+      "title": "Fântâna și schimbul de identitate",
+      "idea": "Coborârea în fântână schimbă rolul și statutul eroului.",
+      "example": "Spânul îl închide, îl silește să jure și îi ia scrisoarea.",
+      "explanation": "Fiul de crai iese din fântână sub numele Harap-Alb și își începe slujirea. Episodul deschide seria de încercări.",
+      "pages": "15–16"
+    },
+    "spanul": {
+      "title": "Relația dintre Harap-Alb și Spân",
+      "idea": "Relația începe prin înșelăciune și constrângere.",
+      "example": "Spânul îl face slugă, apoi își asumă rolul de nepot al împăratului.",
+      "explanation": "Poruncile antagonistului creează încercările în care eroul descoperă cât contează experiența și ajutorul.",
+      "pages": "16–20"
+    },
+    "sfanta": {
+      "title": "Sfânta Duminică și milostenia",
+      "idea": "Un bine făcut la început aduce sprijin mai târziu.",
+      "example": "Fiul craiului îi dă bătrânei un ban, iar ea îl ajută la ostrov.",
+      "explanation": "Legătura dintre cele două episoade arată că milostenia eroului este o trăsătură cu urmări în acțiune.",
+      "pages": "6–8, 20–21"
+    },
+    "proba": {
+      "title": "Prima probă și învățarea eroului",
+      "idea": "Harap-Alb trece proba ascultând sfatul și folosind experiența de la pod.",
+      "example": "Când ursul se trezește, aruncă pielea și fuge cu sălățile.",
+      "explanation": "Reușita vine din legătura dintre atenție, ajutor și folosirea unui dar în momentul potrivit.",
+      "pages": "11–12, 21–22"
+    },
+    "putere": {
+      "title": "Ce înveți când ești la mâna altuia",
+      "idea": "Sfânta Duminică leagă experiența slujirii de felul în care eroul îi va judeca pe alții.",
+      "example": "După a doua poruncă a Spânului, îl îndeamnă pe Harap-Alb să-și amintească de cei asupriți când va avea putere.",
+      "explanation": "Învățătura răspunde purtării Spânului. Acesta își folosește autoritatea pentru a-l pune în primejdie, în timp ce eroul învață cât contează să-i asculte pe cei aflați în nevoie.",
+      "pages": "23–26"
+    },
+    "rabdare": {
+      "title": "Stăpânirea de sine în Pădurea Cerbului",
+      "idea": "Eroul trece a doua probă fiindcă își stăpânește impulsul de a ieși din ascunzătoare.",
+      "example": "Capul cerbului îl strigă și îi promite comoara. Harap-Alb tace și așteaptă până după asfințit.",
+      "explanation": "Lovitura rezolvă doar o parte a încercării. Eroul trebuie să respecte și sfatul primit pentru a scăpa de privirea cerbului.",
+      "pages": "27–28"
+    },
+    "furnici": {
+      "title": "La pod, bunătatea are un cost",
+      "idea": "Generozitatea eroului se vede când trebuie să aleagă între drumul ușor și viața altora.",
+      "example": "Harap-Alb și calul trec râul prin apă ca să nu strivească nunta de furnici.",
+      "explanation": "Furnica îi dă o aripă ca să-l poată ajuta la nevoie. Gestul de la pod pregătește proba macului de la Împăratul Roș.",
+      "pages": "34"
+    },
+    "albine": {
+      "title": "Cum își câștigă eroul ajutoarele",
+      "idea": "Grija pentru ceilalți se vede prin inițiativă și efort.",
+      "example": "Harap-Alb atrage albinele în pălărie, apoi face un adăpost dintr-un buștean scobit.",
+      "explanation": "Crăiasa îi dă o aripă. La curtea Împăratului Roș, ajutorul ei va conta când eroul trebuie să recunoască fata.",
+      "pages": "34–35"
+    },
+    "deznodamant": {
+      "title": "Două jurăminte și schimbarea statutului",
+      "idea": "La Fântână, jurământul îl supune pe Harap-Alb. La întoarcerea la Verde, jurământul reciproc arată că supunerea s-a încheiat.",
+      "example": "Spânul îl ține sub capac și îi impune slujire până la moarte și înviere. După înviere, fata îi redă paloșul și cei doi își jură credință.",
+      "explanation": "La fântână, Spânul hotărăște termenii, îi impune numele Harap-Alb și statutul de slugă și îi interzice să spună ce s-a întâmplat. La curte, fata dezvăluie impostura și, după înviere, îi redă paloșul. Jurământul reciproc arată că eroul poate alege cui își dă cuvântul, iar Verde îi dă împărăția.",
+      "pages": "15–17, 57–58"
+    }
+  },
+  "quiz": [
+    {
+      "question": "Ce se schimbă pentru erou la ieșirea din fântână?",
+      "options": [
+        "Devine nepotul recunoscut al Împăratului Verde.",
+        "Își pierde statutul și primește numele Harap-Alb.",
+        "Se întoarce la crai cu o altă scrisoare."
+      ],
+      "answer": 1,
+      "explanation": "Spânul preia identitatea nepotului. Fiul craiului primește numele Harap-Alb și trebuie să-l slujească."
+    },
+    {
+      "question": "De ce ajunge Harap-Alb în Grădina Ursului?",
+      "options": [
+        "Spânul îi poruncește să aducă sălăți.",
+        "Craiul îl trimite după pielea ursului.",
+        "Împăratul Verde îi cere să caute cerbul."
+      ],
+      "answer": 0,
+      "explanation": "Spânul îl trimite la Grădina Ursului în speranța că îl va pierde."
+    },
+    {
+      "question": "Ce leagă întâlnirea din grădina craiului de cea de pe ostrov?",
+      "options": [
+        "Scrisoarea către Împăratul Verde.",
+        "Jurământul de la fântână.",
+        "Banul dat bătrânei care se dovedește a fi Sfânta Duminică."
+      ],
+      "answer": 2,
+      "explanation": "Bătrâna leagă ajutorul de pe ostrov de milostenia făcută înainte de plecare."
+    },
+    {
+      "question": "Cum scapă de urs când acesta se trezește?",
+      "options": [
+        "Îi aruncă pielea și fuge cu sălățile.",
+        "Îl adoarme din nou cu ajutorul calului.",
+        "Lasă sălățile și fuge la curtea craiului."
+      ],
+      "answer": 0,
+      "explanation": "Eroul urmează sfatul Sfintei Duminici și folosește pielea primită de la crai."
+    },
+    {
+      "question": "Care pereche ilustrează cel mai bine învățarea prin încercări?",
+      "options": [
+        "Spânul varsă apa, iar fetele împăratului îl bănuiesc.",
+        "Fiul craiului ignoră avertismentul în codru, apoi aplică sfatul la grădină.",
+        "Împăratul cere un urmaș, iar craiul are trei fii."
+      ],
+      "answer": 1,
+      "explanation": "În codru eroul ia o decizie sub presiune. La grădină își valorifică ajutoarele și urmează un sfat."
+    },
+    {
+      "question": "Cum câștigă Harap-Alb sprijinul furnicilor și al albinelor?",
+      "options": [
+        "Ocolește furnicile ca să le cruțe și le pregătește albinelor un adăpost.",
+        "Primește cele două aripi de la cal înainte să plece.",
+        "Le cere ajutorul la porunca Spânului, în timpul ospățului."
+      ],
+      "answer": 0,
+      "explanation": "Își asumă traversarea râului pentru furnici și lucrează la un adăpost pentru albine. Fiecare îi dă o aripă pe care s-o folosească la nevoie."
+    },
+    {
+      "question": "Cum se văd puterile lui Flămânzilă și Setilă la Roș?",
+      "options": [
+        "Primul răcorește casa, iar al doilea găsește fata.",
+        "Primul duce la capăt mâncarea, iar al doilea golește buțile.",
+        "Primul vede macul, iar al doilea îl separă de nisip."
+      ],
+      "answer": 1,
+      "explanation": "Foamea și setea din întâlnirile de pe drum își au urmarea la ospățul lui Roș."
+    },
+    {
+      "question": "De ce își amintește eroul de nunta furnicilor la proba macului?",
+      "options": [
+        "Ochilă cere să vadă podul.",
+        "Roș i-a dat o aripă înainte de probă.",
+        "Furnicile pot sorta repede, iar aripa primită după ce le-a cruțat le cheamă."
+      ],
+      "answer": 2,
+      "explanation": "Ochilă poate distinge firele. Furnicile au viteza și numărul de care e nevoie pentru a le separa."
+    },
+    {
+      "question": "Ce face posibilă readucerea fetei din strajă?",
+      "options": [
+        "Ochilă o vede, iar Păsări-Lăți-Lungilă ajunge la ea.",
+        "Gerilă îngheață odaia, iar Roș o găsește.",
+        "Turturica o conduce până la străjeri."
+      ],
+      "answer": 0,
+      "explanation": "Vederea lui Ochilă indică locul. Întinderea lui Păsări-Lăți-Lungilă îi permite s-o prindă."
+    },
+    {
+      "question": "Prin ce o recunoaște Harap-Alb pe fata lui Roș?",
+      "options": [
+        "Poartă alte straie decât fata luată de suflet.",
+        "Se apără cu năframa când crăiasa îi atinge obrazul.",
+        "Păsări-Lăți-Lungilă îi spune după voce."
+      ],
+      "answer": 1,
+      "explanation": "Crăiasa chemată cu aripa primită în Poiană provoacă reacția care deosebește fetele."
+    },
+    {
+      "question": "Cine dă pe față impostura Spânului la întoarcere?",
+      "options": [
+        "Harap-Alb, încălcând porunca de tăcere.",
+        "Împăratul Verde, după ce găsește o altă scrisoare.",
+        "Fata Împăratului Roș, când spune cine este adevăratul nepot."
+      ],
+      "answer": 2,
+      "explanation": "Fata face dezvăluirea. Spânul îl acuză pe Harap-Alb și îl ucide, iar calul îl pedepsește pe Spân."
+    },
+    {
+      "question": "Ce legătură au moartea și învierea cu jurământul de la fântână?",
+      "options": [
+        "Împlinesc termenul slujirii, iar jurământul reciproc arată schimbarea statutului.",
+        "Îl obligă pe Harap-Alb să repete jurământul de supunere.",
+        "Anulează condiția dinainte de moarte, fără legătură cu revenirea paloșului."
+      ],
+      "answer": 0,
+      "explanation": "Spânul ceruse supunere până la moarte și înviere. Fata îl readuce la viață și îi redă paloșul. Jurământul următor este reciproc."
+    }
+  ],
+  "ending_ids": [
+    "epilog_1",
+    "epilog_2"
+  ]
+}

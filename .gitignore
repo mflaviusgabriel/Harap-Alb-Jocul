@@ -1,0 +1,7 @@
+.godot/
+build/
+*.exe
+*.pck
+*.zip
+*.log
+/game/sound/V9.wav*
