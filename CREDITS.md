@@ -1,6 +1,6 @@
 # Credits
 
-**Filament Studios** develops this educational visual novel in Romanian. The story is adapted from Ion Creangă’s *Povestea lui Harap-Alb*. The game adds dialogue, observations, prompts and example arguments. Page numbers refer to the study copy used during development and may differ in other editions.
+**Filament Studios** develops this educational visual novel in Romanian. The story is adapted from Ion Creangă’s *Povestea lui Harap-Alb*, first published in [*Convorbiri literare*, 1 August 1877](https://biblioteca.utcluj.ro/files/carti-online-cu-coperta/560-2.pdf#page=10). The game adds dialogue, observations, prompts and example arguments. Page numbers refer to the study copy used during development and may differ in other editions.
 
 ## Music in the story
 
@@ -19,11 +19,13 @@ Kevin MacLeod ([Incompetech](https://incompetech.com/)) composed the following t
 - Filament Studios supplied the B3 *Continuous Filament* animation and jingle. The opening score, wind, book sounds and the well’s footsteps, lid impact and breath use procedural synthesis.
 - OpenAI ImageGen produced illustrations for the project, including the book, kingdom, characters and well. The game places typography and controls over the artwork. Project work also used AI assistance for programming, visual review and documentation.
 
-**Vocile sunt generate prin inteligență artificială.** The legacy private evaluation used a take made with Supertonic 3 and ZONOS3-Mini. The current source opens with the illustrated sequence, score and subtitles.
+The game opens with an illustrated sequence, score and subtitles. The AI voice tests made with Supertonic 3 and ZONOS3-Mini belong to the private evaluation archive.
 
 ## Runtime and rights
 
 Built with [Godot Engine](https://godotengine.org/license/). Include the engine license and applicable third-party notices with executable distributions. Windows system typefaces are requested at runtime.
+
+The Windows installer uses [NSIS](https://nsis.sourceforge.io/) and its zlib compression module, distributed under the zlib/libpng license.
 
 No project-wide open-source license has been granted. Keep these credits with the game. These credits do not grant any additional license to the game or its illustrations.
 

@@ -177,8 +177,17 @@ func _frontispiece() -> void:
 	if not serving:
 		return
 	if credits:
-		for i in 6:
-			_type(["Filament Studios","După basmul lui Ion Creangă","Muzică · Kevin MacLeod și Filament Studios","Ilustrații realizate cu ajutorul IA","Vocile sunt generate prin inteligență artificială.","Licențe și surse în CREDITS.md"][i],346,365+i*42,24 if i>0 else 31,ivory)
+		var lines := [
+			"Filament Studios",
+			"După basmul lui Ion Creangă",
+			"Muzică · Kevin MacLeod și Filament Studios",
+			"Ilustrații realizate cu ajutorul IA",
+			"v1.0.0 · Muzică și subtitrări",
+			"Dublajul V9 rămâne în arhiva privată.",
+			"Licențe și surse în CREDITS.md",
+		]
+		for i in lines.size():
+			_type(lines[i],346,365+i*38,24 if i>0 else 31,ivory)
 	elif layer.visible:
 		var y := buttons[selected].position.y + 21.5
 		var length:=serif.get_string_size(ITEMS[selected],HORIZONTAL_ALIGNMENT_LEFT,-1,30).x*.5+21.

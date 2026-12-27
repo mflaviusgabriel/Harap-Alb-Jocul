@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Snapshot = preload("res://player/snapshot.gd")
-const VERSION := 2
+const VERSION := 3
 const MAX_BYTES := 2_000_000
 
 var directory := "user://player-saves/"
@@ -35,11 +35,14 @@ func _read(path: String) -> Dictionary:
 		return {"status":"corrupt"}
 	if data.schema_version == 1:
 		data = _migrate_v1(data)
+	if data.schema_version == 2:
+		data = _migrate_v2(data)
 	if not Snapshot.integer(data.get("order"), 0, 9_000_000_000_000_000) \
 			or not Snapshot.integer(data.get("unix"), 0, 99_999_999_999) \
 			or not data.get("title") is String or data.title.length() > 160 \
 			or not data.get("thumbnail") is String or data.thumbnail.length() > 200000 \
-			or not data.player.state.get("essay") is String or not validate.call(data.player):
+			or not data.player.state.get("essay") is String \
+			or not data.player.state.get("essay_practice") is Dictionary or not validate.call(data.player):
 		return {"status":"corrupt"}
 	return {"status":"ok", "data":data}
 
@@ -48,6 +51,13 @@ func _migrate_v1(data: Dictionary) -> Dictionary:
 	var migrated := data.duplicate(true)
 	migrated.player.state["essay"] = ""
 	migrated.schema_version = 2
+	return migrated
+
+
+func _migrate_v2(data: Dictionary) -> Dictionary:
+	var migrated := data.duplicate(true)
+	migrated.player.state["essay_practice"] = Snapshot.ESSAY_DEFAULT.duplicate(true)
+	migrated.schema_version = 3
 	return migrated
 
 

@@ -60,6 +60,17 @@ func _init() -> void:
 	if _run_validation(malformed_scenes).size() != 3:
 		failures.append("Malformed scene data was accepted")
 
+	var chapter: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://story/chapter-one.json"))
+	var wedding: Dictionary = chapter.scenes.back().beats.back()
+	if not chapter.prologue[0].get("original", "").contains("PDF p. 3") \
+			or not wedding.get("original", "").contains("PDF p. 58") \
+			or chapter.get("narrator_note", {}).get("passages", []).size() < 5:
+		failures.append("Incipitul și finalul au atribuire și perechi pentru comparație")
+	var feast: Dictionary = chapter.scenes.filter(func(scene: Dictionary): return scene.id == "ospat-ros")[0]
+	if feast.art == "ospat-ros" or feast.beats[1].get("art", feast.art) == "ospat-ros" \
+			or feast.beats[2].get("art", "") != "ospat-ros":
+		failures.append("Planșa consumului apare odată cu ospățul, după vorba lui Flămânzilă")
+
 	if failures.is_empty():
 		print("test_scene_contract: PASS")
 		quit(0)

@@ -17,6 +17,9 @@ var answers: Array = []
 var feedback := ""
 var feedback_tone := ""
 var essay := ""
+var essay_prompt := "argument"
+var essay_mode := "simulation"
+var essay_submitted: Array = []
 var resume: Dictionary = {}
 var _battle: Battle
 

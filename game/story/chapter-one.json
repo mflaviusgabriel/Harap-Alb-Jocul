@@ -159,7 +159,7 @@
         },
         {
           "voice_id": "fantana_pecete",
-          "text": "Spânul îți ia scrisoarea, banii și armele. Abia apoi te scoate și îți întinde paloșul să-i săruți lama, ca să pecetluiești jurământul. Te-a legat și cu porunca tăcerii: dacă spui cuiva ce s-a petrecut la fântână, te omoară.",
+          "text": "Spânul îți ia scrisoarea, banii și armele. Abia apoi te scoate și îți întinde paloșul să-i săruți lama, ca să pecetluiești jurământul.",
           "id": "fantana_pecete"
         },
         {
@@ -185,7 +185,7 @@
       "pages": "17–20",
       "beats": [
         {
-          "text": "Verde citește scrisoarea și îl prezintă curții pe Spân drept nepotul său. Spânul îți trage o palmă și te trimite la grajd. Fetele împăratului îl mustră. De atunci se întreabă între ele care din voi le seamănă mai mult.",
+          "text": "Verde citește scrisoarea și îl primește pe Spân drept nepot. Spânul îți dă o palmă și te trimite la grajd. Fetele îl mustră. Ele cer milă pentru cei aflați sub porunca lui. El susține că oamenii trebuie ținuți «din frâu». Fetele se întreabă care dintre voi le seamănă mai mult.",
           "id": "curte_1"
         },
         {
@@ -365,7 +365,7 @@
         },
         {
           "art": "curte",
-          "text": "Îi dai Spânului ce ți-a cerut. Împăratul spune că pe un om așa de vrednic l-ar pune la masă cu el. Spânul îl întrerupe. Ești sluga lui, zice, și atât.",
+          "text": "Îi dai Spânului ce ți-a cerut. Verde spune că pe un om așa de vrednic l-ar pune la masă cu el. Spânul îl întrerupe: „sluga-i slugă și stăpânu-i stăpân”.",
           "id": "cerb_6"
         }
       ],
@@ -656,7 +656,7 @@
           "art": "imparatul-ros"
         },
         {
-          "text": "Împăratul îl cheamă pe credinciosul său deoparte și îi poruncește să încingă casa de aramă. Acolo au pierit și alți pețitori. Când se lasă seara, slujitorul vă poftește la culcare.",
+          "text": "După primirea în curte, Roș își trage deoparte credinciosul. Îi poruncește să încingă casa de aramă, unde au pierit alți pețitori. Seara, același slujitor vă poftește la culcare.",
           "id": "solie-ros_3",
           "art": "imparatul-ros"
         }
@@ -725,7 +725,7 @@
     {
       "id": "ospat-ros",
       "title": "Ospățul Împăratului Roș",
-      "art": "ospat-ros",
+      "art": "imparatul-ros",
       "pages": "45–48",
       "beats": [
         {
@@ -735,12 +735,14 @@
         {
           "text": "Gustați voi întâi. După aceea rămâne treaba noastră.",
           "id": "ospat-ros_2",
-          "speaker": "Flămânzilă"
+          "speaker": "Flămânzilă",
+          "art": "flamanzila"
         },
         {
           "text": "După ce te saturi, abia se cunoaște că ați mâncat. Flămânzilă golește grămezile de pâine și carne. Setilă soarbe vinul din buți. Cei doi sunt încă flămânzi și însetați.",
           "id": "ospat-ros_3",
-          "soundscape": "road"
+          "soundscape": "road",
+          "art": "ospat-ros"
         },
         {
           "text": "Zboară ciolane și doage de butoi. Roș iese la larmă și își pune mâinile în cap. Îi ceri iarăși fata. „A veni ea și vremea aceea, voinice…”",
@@ -761,21 +763,21 @@
           "id": "mac-nisip_1"
         },
         {
-          "text": "De văzut, văd și pe întuneric care-i mac și care-i nisip. Dar să le aleg fir cu fir până-n zori? Aici îți trebuie iuțeală și gură de furnică!",
+          "text": "Văd care-i mac și care-i nisip. Dar să le aleg fir cu fir până-n zori? Ce faptă de pe drum ne-a adus ajutorul de care avem nevoie?",
           "id": "mac-nisip_2",
           "speaker": "Ochilă",
           "choices": [
             {
-              "label": "Cheamă furnicile cu aripa primită la pod",
-              "feedback": "Aripa furnicii e legată de nunta pe care ai cruțat-o. Observația lui Ochilă spune de ce vă trebuie ajutorul lor.",
-              "observation": "La mac, vederea lui Ochilă identifică problema, iar furnicile o rezolvă.",
+              "label": "Am cruțat nunta furnicilor",
+              "feedback": "Ai trecut prin râu și ai lăsat nunta să treacă. Aripa primită la pod cheamă furnicile, care pot separa boabele până în zori.",
+              "observation": "Riscul asumat la Pod îi aduce aripa. La mac, vederea lui Ochilă identifică boabele, iar furnicile le separă.",
               "source": "Basmul, PDF pp. 48–50. Replica și opțiunile sunt adaptări de joc.",
               "id": "mac-nisip_2_1"
             },
             {
-              "label": "Încearcă să separi doar cu ajutorul lui Ochilă",
-              "feedback": "Ochilă vede boabele, dar spune că nu le poate strânge pe toate la timp. Îți amintești aripa primită la pod.",
-              "observation": "A distinge boabele și a le separa înainte de zori sunt două lucruri diferite.",
+              "label": "Ne-am întâlnit cu Ochilă",
+              "feedback": "Ochilă distinge boabele, dar nu le poate strânge la timp. Când ai cruțat nunta de la Pod, furnica zburătoare ți-a dat aripa ca să o poți chema.",
+              "observation": "Ochilă vede boabele. Furnicile, chemate cu aripa primită pentru cruțarea nunții, le separă înainte de zori.",
               "source": "Basmul, PDF pp. 48–50. Replica și opțiunile sunt adaptări de joc.",
               "id": "mac-nisip_2_2"
             }
@@ -873,20 +875,20 @@
           "soundscape": "still"
         },
         {
-          "text": "Ce îți arată care este fata împăratului?",
+          "text": "De ce te ajută crăiasa și cum îți arată care este fata împăratului?",
           "id": "naframa-ros_5",
           "choices": [
             {
-              "label": "Gestul năframei",
-              "feedback": "Ai urmărit de unde a pornit reacția: crăiasa s-a așezat pe obraz, iar fata a ridicat năframa.",
-              "observation": "Adăpostul pregătit în Poiană i-a adus eroului aripa. Crăiasa provoacă gestul care o deosebește pe fată.",
+              "label": "Adăpostul și gestul năframei",
+              "feedback": "Pălăria le-a ajutat pe moment. Pentru adăpost ai primit aripa. Crăiasa se așază pe obrazul fetei, iar ea ridică năframa.",
+              "observation": "După ajutorul imediat, Harap-Alb se ostenește să facă un adăpost durabil. Aripa primită cheamă crăiasa, iar atingerea obrazului provoacă gestul năframei.",
               "source": "Basmul, PDF pp. 52–54. Replica și opțiunile sunt adaptări de joc.",
               "id": "naframa-ros_5_1"
             },
             {
               "label": "Frumusețea uneia dintre fete",
-              "feedback": "Roș le-a făcut să pară la fel. Urmărește mâna cu năframa și ce s-a întâmplat chiar înainte să se ridice.",
-              "observation": "Înfățișarea nu oferă dovada. Contează atingerea obrazului și reacția care urmează.",
+              "feedback": "Roș le-a făcut să pară la fel. Adu-ți aminte de adăpostul din Poiană și urmărește ce se ridică spre obraz când îl atinge albina.",
+              "observation": "Aripa primită pentru adăpost cheamă crăiasa. Atingerea obrazului și reacția fetei oferă dovada pe care înfățișarea nu o dă.",
               "source": "Basmul, PDF pp. 52–54. Replica și opțiunile sunt adaptări de joc.",
               "id": "naframa-ros_5_2"
             }
@@ -915,12 +917,12 @@
           "speaker": "Fata Împăratului Roș"
         },
         {
-          "text": "La amiază, munții se odihnesc o clipă. Turturica ajunge prima și ia mlădițele și apele. La poartă, calul îi taie calea. O roagă să i le dea și să se întoarcă după altele. Ea șovăie. El i le ia cu sila.",
+          "text": "La amiază, munții se odihnesc o clipă. Turturica ajunge prima și ia cele trei smicele, apa vie și apa moartă. La întoarcere, calul îi taie calea. O roagă să-i dea lucrurile și să se întoarcă după altele. Ea șovăie. Calul i le ia cu sila.",
           "id": "turturica_2",
           "soundscape": "night"
         },
         {
-          "text": "Calul se întoarce primul cu lucrurile. Când sosește turturica, fata o trimite la Împăratul Verde să vestească sosirea. Îi cere binecuvântarea tatălui, apoi încalecă și pleacă împreună cu voi.",
+          "text": "Calul ajunge primul înapoi cu toate lucrurile luate turturicii. Când sosește turturica, fata o trimite la Împăratul Verde să vestească sosirea. Îi cere binecuvântarea tatălui, apoi încalecă și pleacă împreună cu voi.",
           "id": "turturica_3",
           "art": "curte-ros"
         }
@@ -979,7 +981,7 @@
           "art": "manie"
         },
         {
-          "text": "Calul îl înșfacă pe Spân, îl ridică în înalt și îi dă drumul. Spânul se face praf și pulbere. În curte, fata se apleacă lângă tine.",
+          "text": "Calul îl înșfacă pe Spân, îl ridică și îi dă drumul. Spânul se face praf și pulbere. Curtea rămâne încremenită. Fata coboară lângă tine și scoate smicelele și apele aduse de cal.",
           "id": "demascarea_5",
           "art": "caderea-spanului",
           "soundscape": "silent"
@@ -1064,9 +1066,10 @@
           "id": "nunta_1"
         },
         {
-          "text": "Și a ținut veselia ani întregi, de s-au ospătat și săracii. Cine se duce acolo bea și mănâncă și acum. Iar pe la noi, cine are bani bea și mănâncă, iară cine nu, se uită și rabdă.",
+          "text": "Și a ținut veselia ani întregi, și acum mai ține încă; cine se duce acolo bea și mănâncă. Iar pe la noi, cine are bani bea și mănâncă, iară cine nu, se uită și rabdă.",
           "id": "nunta_2",
-          "speaker": "Povestitorul"
+          "speaker": "Povestitorul",
+          "original": "Original · Ion Creangă · PDF p. 58\nLa început (p. 3): „Amu cică era odată într-o țară un crai, care avea trei feciori.”"
         }
       ],
       "soundscape": "interior"
@@ -1077,7 +1080,8 @@
       "title": "Scrisoarea Împăratului Verde",
       "art": "prolog-scrisoare",
       "text": "Ești mezinul craiului. Fratele tatălui tău, Împăratul Verde, are fete și niciun fecior. Cere prin scrisoare să-i trimită un nepot la tron. Frații tăi mai mari s-au întors de la același pod, speriați de un urs. După mustrarea tatălui intri în grădină, cu nodul în gât.",
-      "id": "prolog_1"
+      "id": "prolog_1",
+      "original": "Ion Creangă · Povestitorul · PDF p. 3\n„Amu cică era odată într-o țară un crai, care avea trei feciori.”"
     },
     {
       "title": "Banul din grădină",
@@ -1292,5 +1296,75 @@
   "ending_ids": [
     "epilog_1",
     "epilog_2"
-  ]
+  ],
+  "narrator_note": {
+    "title": "Cine povestește?",
+    "passages": [
+      {
+        "source": "Ion Creangă · Povestitorul · PDF p. 3",
+        "text": "„Amu cică era odată într-o țară un crai, care avea trei feciori.”"
+      },
+      {
+        "source": "Adaptarea jocului · Prolog",
+        "text": "„Ești mezinul craiului.”"
+      },
+      {
+        "source": "Ion Creangă · Povestitorul · PDF p. 56",
+        "text": "„ziua ceas și ceasul clipă”"
+      },
+      {
+        "source": "Ion Creangă · Povestitorul · PDF p. 57",
+        "text": "„Dar iaca ce m-am apucat de spus. Mai bine vă spuneam că turturica ajunsese la împăratul Verde”"
+      },
+      {
+        "source": "Ion Creangă · Povestitorul · PDF p. 58",
+        "text": "„Și a ținut veselia ani întregi, și acum mai ține încă; cine se duce acolo bea și mănâncă. Iar pe la noi, cine are bani bea și mănâncă, iară cine nu, se uită și rabdă.”"
+      },
+      {
+        "source": "De comparat",
+        "text": "În basm, povestitorul începe la persoana a treia. În prologul jocului, «ești» te pune în rolul mezinului. Pe drumul de întoarcere, celor doi li se pare că timpul trece mai repede. Povestitorul intervine și mută atenția spre vestea turturicii. La nuntă, «pe la noi» îl întoarce pe ascultător spre lumea lui, unde mâncarea costă."
+      },
+      {
+        "source": "Nume și statut · DEX ’16, s.v. arap · Ion Creangă, PDF pp. 16, 57–58",
+        "text": "Harap este o variantă veche a lui arap. Unul dintre sensurile istorice desemnează o persoană cu pielea neagră. Contrastul cu «Alb» face numele paradoxal. La fântână, Spânul îi impune numele odată cu slujirea. Fata îl numește tot Harap-Alb când îl recunoaște ca adevăratul nepot și după ce îl readuce la viață."
+      },
+      {
+        "source": "Ion Creangă · Spânul · PDF p. 16",
+        "text": "„iară tu — sluga mea” · „până când îi muri și iar îi învia” · „De-acum înainte să știi că te cheamă Harap-Alb; aista ți-i numele, și altul nu.”"
+      },
+      {
+        "source": "Ion Creangă · Fata Împăratului Roș · PDF pp. 57–58",
+        "text": "„căci el este adevăratul nepot al împăratului Verde” · „Dormeai tu mult și bine, Harap-Alb, de nu eram eu”"
+      }
+    ]
+  },
+  "essay_practice": {
+    "argument": {
+      "title": "Argument scurt",
+      "question": "Cum se schimbă statutul lui Harap-Alb între jurământul de la fântână și cel de după înviere? Explică sensul câte unui detaliu din fiecare episod.",
+      "revision": "Ce dovedește detaliul? Cine hotărăște termenii la fântână? Cum își dau cei doi cuvântul la curte și ce arată restituirea paloșului?",
+      "model": "Jurămintele marchează trecerea de la supunere la un angajament reciproc. La fântână, Spânul ține capacul închis și îi impune numele și slujirea până la moarte și înviere. La curte, fata îl readuce la viață și îi redă paloșul. Jurământul de credință al celor doi și binecuvântarea lui Verde confirmă schimbarea statutului."
+    },
+    "basm": {
+      "title": "Basm cult",
+      "question": "Prezintă particularitățile basmului cult, comentând două secvențe și două elemente de compoziție sau limbaj.",
+      "guidance": "Susține încadrarea prin două particularități. Leagă cele două secvențe de aceeași temă.",
+      "revision": "Ce dovedește detaliul? Dacă ai repovestit secvența, adaugă ce arată despre formarea eroului. Cine vorbește în original? Verifică sursa pasajului înainte să-l citezi.",
+      "model": "În Povestea lui Harap-Alb, probele succesive și întâmplările supranaturale sunt convenții ale basmului. Spânul poruncește aducerea sălăților, a cerbului și a fetei. La capătul încercărilor, fata îl readuce la viață pe erou cu apa vie. Ion Creangă dă acestor convenții o voce proprie, apropiată de vorbirea unui povestitor.\n\nLa Fântână, tânărul se încrede în exemplul călăuzei și coboară. Spânul poate închide capacul, iar tânărul își pierde locul de nepot. La Cerb, capul desprins îl cheamă și îi promite comoara. Harap-Alb așteaptă până la asfințit, așa cum l-a sfătuit Sfânta Duminică. Felul diferit în care răspunde celor două invitații arată ce a învățat despre aparențe și răbdare.\n\nCompoziția leagă Podul de proba macului. Aripa primită când cruță furnicile îi permite să le cheme când are nevoie de ele. Formula de încheiere, „Iar pe la noi, cine are bani bea și mănâncă, iară cine nu, se uită și rabdă” (p. 58), schimbă registrul. Povestitorul pune veselia în care se ospătează și săracii lângă lumea ascultătorului, unde belșugul depinde de bani.\n\nCum să dezvolți modelul\nCompară reacțiile din Fântână și Cerb înainte să explici ce a învățat eroul. Adu câte un detaliu pentru fiecare dintre cele două elemente analizate."
+    },
+    "personaj": {
+      "title": "Personaj",
+      "question": "Prezintă construcția lui Harap-Alb. Susține aceeași trăsătură prin două secvențe și analizează două componente relevante.",
+      "guidance": "Prezintă statutul social, psihologic și moral al eroului.",
+      "revision": "Ce dovedește detaliul? Arată unde își asumă un risc sau face un efort pentru altcineva. Susține aceeași trăsătură în ambele secvențe.",
+      "model": "Harap-Alb pleacă din casa craiului ca posibil moștenitor, ajunge slugă prin constrângere și este recunoscut la final drept nepotul lui Verde. Îl vedem la început rușinat de mustrarea tatălui și grăbit să judece după aparențe. Pe drum învață să asculte și să aibă răbdare. Mila se vede în faptele lui față de ființe care nu îi pot cere ajutor prin forță.\n\nLa Pod, trece înot cu calul și își asumă primejdia apei pentru a cruța nunta furnicilor (p. 34). În Poiană, pălăria îi ajunge pentru a aduna roiul. El rămâne, scobește lemnul și acoperă noul adăpost (pp. 34–35). La Pod, mila îi schimbă drumul. În Poiană, mila îi cere să facă mai mult decât ajutorul imediat. Acțiunile îl caracterizează indirect.\n\nÎntârzierea răsplății leagă, în compoziție, Podul de mac și Poiana de năframă. Aripile primite îi aduc cele două ajutoare abia la curtea lui Roș. Numele este o a doua componentă a construcției. La fântână, Spânul îl impune odată cu slujirea (p. 16). Fata îl rostește în fața lui Verde când îl recunoaște drept adevăratul nepot (p. 57). Schimbarea statutului se vede în cine îl numește și cu ce drept.\n\nCum să dezvolți modelul\nFolosește câte o acțiune concretă din fiecare secvență. Explică separat de ce contează răsplata amânată și ce marchează numele în cele două momente."
+    },
+    "relatie": {
+      "title": "Relație",
+      "question": "Prezintă relația dintre Harap-Alb și Spân. Compară statutul celor doi, comentează două secvențe și explică două mijloace de construcție a relației.",
+      "guidance": "Compară poziția socială, mizele și conduita celor doi.",
+      "revision": "Apare aceeași pereche? Folosește în ambele secvențe gesturile sau vorbele care schimbă relația dintre Harap-Alb și Spân. Arată cine denunță impostura și cine formulează acuzația.",
+      "model": "Fiul craiului este trimis ca posibil moștenitor. Ajuns nesigur pe drum, acceptă o călăuză. Spânul se prezintă ca slujitor, își adaptează vorba ca să câștige încredere și urmărește să-i ia locul. La fântână, tânărul jură sub amenințare ca să iasă viu, iar Spânul îi confiscă scrisoarea și îi impune numele și slujirea. Din acel moment, străinul are și mijlocul de a fi primit la curte drept nepot (pp. 15–17).\n\nCealaltă secvență este demascarea. Fata lui Roș îl recunoaște pe adevăratul nepot în fața curții. Harap-Alb tace, dar Spânul, văzând că i s-a descoperit înșelătoria, îl acuză că a călcat jurământul și îl ucide. Frica de demascare îi schimbă calculul în violență deschisă. Calul îl pedepsește pe Spân, iar fata îl readuce pe Harap-Alb la viață (pp. 57–58).\n\nLegătura dintre episoade stă în condiția „până când îi muri și iar îi învia” (p. 16), împlinită în final. Dialogul arată cum se schimbă puterea dintre cei doi. Călăuza vorbește întâi ca un om gata să-i fie de ajutor. Sub capac, îi impune termenii, iar în fața curții formulează acuzația. Tăcerea lui Harap-Alb la demascare permite confruntarea dintre vorbele Spânului și cele întâmplate.\n\nCum să dezvolți modelul\nLeagă jurământul de raportul dintre cei doi. Dacă aduci ca dovadă jurământul reciproc de după înviere, explică mai întâi cum s-a încheiat slujirea impusă de Spân."
+    }
+  }
 }

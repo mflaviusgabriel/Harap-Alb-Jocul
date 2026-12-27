@@ -48,6 +48,7 @@ func setup(owner_ui) -> void:
 	)
 	add_child(skip_timer)
 	notification = game.label("", 18, game.LIGHT_INK)
+	notification.autowrap_mode = TextServer.AUTOWRAP_OFF
 	notification.position = Vector2(30, 65)
 	notification.add_theme_constant_override("outline_size", 8)
 	notification.add_theme_color_override("font_outline_color", Color("18201c"))

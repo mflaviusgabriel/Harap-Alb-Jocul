@@ -868,7 +868,7 @@ func open_well_observation() -> void:
 
 
 func open_journal(observation_key := "", origin: Button = null) -> void:
-	if battle_busy:
+	if battle_busy or essay_journal_locked():
 		return
 	journal_origin = origin if origin != null else journal_button
 	var target: Control
@@ -881,6 +881,15 @@ func open_journal(observation_key := "", origin: Button = null) -> void:
 		for pair in [["Idee", note.idea], ["Exemplu", note.example], ["Explicație", note.explanation]]:
 			journal_notes.add_child(label(pair[0] + " — " + pair[1], 19))
 		journal_notes.add_child(label("Textul lui Creangă, pp. " + note.pages + " din PDF", 15, MUTED))
+		journal_notes.add_child(HSeparator.new())
+	if run.completed == chapter.scenes.size() or (run.mode == "scene" and run.beat().id == "nunta_2"):
+		var voice_card := label(chapter.narrator_note.title, 24, ACCENT, true)
+		journal_notes.add_child(voice_card)
+		if run.mode == "scene":
+			target = voice_card
+		for passage in chapter.narrator_note.passages:
+			journal_notes.add_child(label(passage.source, 16, MUTED))
+			journal_notes.add_child(label(passage.text, 19))
 		journal_notes.add_child(HSeparator.new())
 	for scene in chapter.scenes:
 		for beat_index in scene.beats.size():
@@ -1208,6 +1217,8 @@ func render(previous: Texture2D = null) -> void:
 		desk_height = 310
 	elif review or run.mode == "revisit":
 		desk_height = 388
+		if run.mode == "results" and not run.at_poiana_checkpoint():
+			desk_height = 542
 	elif run.mode == "between" and scene.id == "fantana":
 		desk_height = 262
 	if menu:
@@ -1256,12 +1267,17 @@ func render(previous: Texture2D = null) -> void:
 			presentation.pressed.connect(open_showcase.bind(presentation))
 			actions.add_child(presentation)
 		"prologue":
-			meta.text = "Ion Creangă, pp. 3–12 din PDF"
+			meta.text = "Adaptarea jocului · după Ion Creangă, PDF pp. 3–12"
 			heading.text = chapter.prologue[run.beat_index].title
-			line(chapter.prologue[run.beat_index].text)
+			var page: Dictionary = chapter.prologue[run.beat_index]
+			line(("Adaptarea jocului\n" if page.has("original") else "") + page.text)
+			if page.has("original"):
+				line(page.original, DOCK_ACCENT)
 			action("Intră în codru" if run.beat_index + 1 == chapter.prologue.size() else "Continuă", run.next, true)
 		"scene":
 			line(run.beat().passages[0] if well_reading and well_stage._pending else run.beat().text)
+			if run.beat().has("original"):
+				line(run.beat().original, DOCK_ACCENT)
 			if not run.feedback.is_empty():
 				line(run.feedback, DOCK_POSITIVE)
 			if pending_choice:
@@ -1546,12 +1562,10 @@ func show_question() -> void:
 
 func show_results() -> void:
 	var final_evaluation: bool = not run.at_poiana_checkpoint()
-	meta.text = "Recapitulare BAC"
+	meta.text = "Recapitulare BAC · Scor %d/%d" % [run.score(), run.quiz_limit()]
 	heading.text = "Din poveste în eseu"
-	line("Scorul tău este %d din %d. Formulează un răspuns în trei pași." % [run.score(), run.quiz_limit()])
-	if final_evaluation:
-		line("Cum se schimbă statutul lui Harap-Alb între jurământul de la fântână și cel de după înviere? Explică sensul câte unui detaliu din fiecare episod.")
-	else:
+	if not final_evaluation:
+		line("Formulează un răspuns în trei pași.")
 		line("De ce acceptă fiul craiului să jure la fântână? Susține explicația cu un detaliu din text.")
 	var essay := TextEdit.new()
 	essay_input = essay
@@ -1561,24 +1575,21 @@ func show_results() -> void:
 	essay.text = run.essay
 	essay.text_changed.connect(func(): run.essay = essay.text)
 	essay.gui_input.connect(leave_essay_with_tab.bind(essay))
-	copy.add_child(essay)
-	var model_text: String = chapter.notes.fantana.idea + " " + chapter.notes.fantana.example + " " + chapter.notes.fantana.explanation
 	if final_evaluation:
-		model_text = (
-			"Jurămintele marchează trecerea de la supunere la un angajament reciproc. "
-			+ "La fântână, Spânul ține capacul închis și îi impune numele și slujirea până la moarte și înviere. "
-			+ "La curte, fata îl readuce la viață și îi redă paloșul. Jurământul de credință al celor doi și binecuvântarea lui Verde confirmă schimbarea statutului."
+		show_essay_practice(essay)
+	else:
+		copy.add_child(essay)
+		var model_text: String = chapter.notes.fantana.idea + " " + chapter.notes.fantana.example + " " + chapter.notes.fantana.explanation
+		var model := label(model_text, 19, DOCK_MUTED)
+		model.hide()
+		var show_model := button("Vezi un model de răspuns")
+		show_model.toggle_mode = true
+		show_model.toggled.connect(func(open: bool):
+			model.visible = open
+			show_model.text = "Ascunde modelul" if open else "Vezi un model de răspuns"
 		)
-	var model := label(model_text, 19, DOCK_MUTED)
-	model.hide()
-	var show_model := button("Vezi un model de răspuns")
-	show_model.toggle_mode = true
-	show_model.toggled.connect(func(open: bool):
-		model.visible = open
-		show_model.text = "Ascunde modelul" if open else "Vezi un model de răspuns"
-	)
-	copy.add_child(show_model)
-	copy.add_child(model)
+		copy.add_child(show_model)
+		copy.add_child(model)
 	if player_controls:
 		var leave := button("Salvează și revino la meniu")
 		leave.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -1590,6 +1601,110 @@ func show_results() -> void:
 		actions.add_child(leave)
 	if run.at_poiana_checkpoint() and run.completed < chapter.scenes.size():
 		action("Continuă povestea", run.visit.bind(run.completed), true)
+
+
+func essay_journal_locked() -> bool:
+	return run.mode == "results" and not run.at_poiana_checkpoint() \
+		and run.essay_mode == "simulation" and run.essay_prompt not in run.essay_submitted
+
+
+func show_essay_practice(essay: TextEdit) -> void:
+	var prompts: Dictionary = chapter.essay_practice
+	var keys := prompts.keys()
+	var selectors := HBoxContainer.new()
+	selectors.add_theme_constant_override("separation", 14)
+	copy.add_child(selectors)
+	var prompt_label := label("Cerință", 19, LIGHT_INK)
+	prompt_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	selectors.add_child(prompt_label)
+	var prompt := OptionButton.new()
+	prompt.name = "EssayPrompt"
+	for key in keys:
+		prompt.add_item(prompts[key].title)
+	prompt.select(keys.find(run.essay_prompt))
+	selectors.add_child(prompt)
+	var mode_label := label("Mod", 19, LIGHT_INK)
+	mode_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	selectors.add_child(mode_label)
+	var mode := OptionButton.new()
+	mode.name = "EssayMode"
+	mode.add_item("Simulare")
+	mode.add_item("Studiu liber")
+	mode.select(0 if run.essay_mode == "simulation" else 1)
+	selectors.add_child(mode)
+
+	var question := label("", 23, LIGHT_INK)
+	copy.add_child(question)
+	var guidance := label("", 17, DOCK_MUTED)
+	copy.add_child(guidance)
+	essay.custom_minimum_size.y = 126
+	copy.add_child(essay)
+
+	var tools := HBoxContainer.new()
+	tools.add_theme_constant_override("separation", 10)
+	copy.add_child(tools)
+	var submit := button("Salvează prima încercare")
+	submit.name = "EssaySubmit"
+	tools.add_child(submit)
+	var show_model := button("Vezi un model de răspuns")
+	show_model.name = "EssayModel"
+	show_model.toggle_mode = true
+	tools.add_child(show_model)
+	var revision := label("", 19, LIGHT_INK)
+	copy.add_child(revision)
+	var model := label("", 19, DOCK_MUTED)
+	copy.add_child(model)
+
+	var refresh := func():
+		var entry: Dictionary = prompts[run.essay_prompt]
+		var locked := essay_journal_locked()
+		question.text = entry.question
+		guidance.text = "Alege două referințe din jurnal ori scrie-le în ciornă. La fiecare, explică ce susține."
+		if run.essay_mode == "simulation":
+			guidance.text = "Țintește cel puțin 400 de cuvinte. Poți salva și o încercare mai scurtă. " \
+				if run.essay_prompt != "argument" else ""
+			if locked:
+				guidance.text += "Alege două repere din poveste și scrie-le în ciornă. Jurnalul și modelul se deschid la revizie."
+			else:
+				guidance.text += "Verifică reperele în jurnal."
+		if entry.has("guidance"):
+			guidance.text += "\n" + entry.guidance
+		submit.visible = locked
+		show_model.disabled = locked
+		show_model.set_pressed_no_signal(false)
+		show_model.text = "Vezi un model de răspuns"
+		model.hide()
+		model.text = ""
+		revision.text = "La revizie\n" + entry.revision if not locked else ""
+		revision.visible = not locked
+		journal_button.disabled = locked
+	prompt.item_selected.connect(func(index: int):
+		run.essay_prompt = keys[index]
+		refresh.call()
+	)
+	mode.item_selected.connect(func(index: int):
+		run.essay_mode = "simulation" if index == 0 else "free"
+		refresh.call()
+	)
+	submit.pressed.connect(func():
+		run.essay = essay.text
+		if essay.text.strip_edges().is_empty():
+			guidance.text = "Scrie o primă încercare înainte să deschizi modelul."
+			essay.grab_focus()
+			return
+		run.essay_submitted.append(run.essay_prompt)
+		if player_controls and not player.save_results():
+			run.essay_submitted.erase(run.essay_prompt)
+			return
+		refresh.call()
+		show_model.grab_focus()
+	)
+	show_model.toggled.connect(func(open: bool):
+		model.text = prompts[run.essay_prompt].model if open else ""
+		model.visible = open
+		show_model.text = "Ascunde modelul" if open else "Vezi un model de răspuns"
+	)
+	refresh.call()
 
 
 func leave_essay_with_tab(event: InputEvent, essay: TextEdit) -> void:
@@ -1611,6 +1726,7 @@ func update_map() -> void:
 	status.text = "Locuri încheiate   %d/%d" % [run.completed, chapter.scenes.size()]
 	meter.value = run.completed
 	journal_button.text = "Jurnal · Fișe %d/%d" % [run.notes.size(), chapter.notes.size()]
+	journal_button.disabled = essay_journal_locked()
 
 
 func action(title: String, callback: Callable, primary := false, description := "", cue := "", battle_action := false) -> void:

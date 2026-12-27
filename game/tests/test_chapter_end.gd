@@ -200,3 +200,69 @@ func finish_story(game, branch: int, draft: String) -> void:
 		root.push_input(period, true)
 	await process_frame
 	expect(game.run.essay.count(".") == draft.count(".") + 1, "TextEdit accepts a typed period")
+	if branch == 0:
+		await practice_essay(game)
+
+
+func practice_essay(game) -> void:
+	var prompts := game.find_child("EssayPrompt", true, false) as OptionButton
+	var mode := game.find_child("EssayMode", true, false) as OptionButton
+	var submit := game.find_child("EssaySubmit", true, false) as Button
+	var show_model := game.find_child("EssayModel", true, false) as Button
+	expect(prompts != null and mode != null and submit != null and show_model != null,
+		"Final evaluation offers selectable essay practice")
+	if prompts == null or mode == null or submit == null or show_model == null:
+		return
+	var selectors := prompts.get_parent() as HBoxContainer
+	for dimensions in [Vector2i(1280, 774), Vector2i(960, 600)]:
+		root.size = dimensions
+		await process_frame
+		await process_frame
+		expect(selectors.size.y <= 52, "Essay selectors fit on one row at %s (height %.1f)" %
+			[dimensions, selectors.size.y])
+	root.size = Vector2i(1280, 720)
+	await process_frame
+	await process_frame
+	expect(prompts.item_count == 4 and mode.item_count == 2, "Argument and three practices in two modes")
+	var essay: TextEdit = game.essay_input
+	var draft := "Două secvențe, aceeași trăsătură. Și o explicație."
+	essay.text = draft
+	prompts.select(2)
+	prompts.item_selected.emit(2)
+	await process_frame
+	expect(essay.text == draft and show_model.disabled, "Choosing Personaj keeps the draft and locks its model")
+	var store = game.player.store
+	var normal: String = store.directory
+	var blocked := normal + "-essay-blocked"
+	var file := FileAccess.open(blocked, FileAccess.WRITE)
+	file.close()
+	store.directory = blocked
+	essay.grab_focus()
+	await press(KEY_TAB)
+	expect(submit.has_focus(), "Tab reaches submission from the draft")
+	await press(KEY_ENTER)
+	expect(show_model.disabled and essay.text == draft and not game.player.notification.text.is_empty(),
+		"Failed first attempt leaves the model locked and the draft editable")
+	store.directory = normal
+	DirAccess.remove_absolute(blocked)
+	game.reading_scroll.ensure_control_visible(submit)
+	await process_frame
+	await click(submit)
+	expect(not show_model.disabled and not game.journal_button.disabled, "Saved attempt unlocks model and journal")
+	var saved: Dictionary = store.latest().get("data", {}).get("player", {})
+	expect(saved.get("state", {}).get("essay") == draft, "First attempt writes the exact draft")
+	prompts.select(3)
+	prompts.item_selected.emit(3)
+	await process_frame
+	expect(show_model.disabled and essay.text == draft, "Relație is a separate first attempt")
+	mode.select(1)
+	mode.item_selected.emit(1)
+	await process_frame
+	expect(not show_model.disabled, "Studiu liber offers the model before submission")
+	await press(KEY_F5)
+	var toast: Label = game.player.notification
+	expect(toast.text == "Salvat local" and toast.get_line_count() == 1,
+		"The quick-save toast fits on one line")
+	await press(KEY_F9)
+	expect(game.run.essay == draft and game.run.essay_prompt == "relatie" and game.run.essay_mode == "free"
+		and game.run.essay_submitted == ["personaj"], "F9 restores the shared draft, selectors and first attempts")

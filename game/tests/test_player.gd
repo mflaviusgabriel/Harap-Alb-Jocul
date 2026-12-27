@@ -302,7 +302,7 @@ func exercise() -> void:
 	var legacy_path: String = player.store._path("manual6")
 	file_text(legacy_path, fixture)
 	var migrated: Dictionary = player.store.read("manual6")
-	expect(migrated.get("data", {}).get("schema_version") == 2, "migrate v1 to v2 in memory")
+	expect(migrated.get("data", {}).get("schema_version") == 3, "migrate v1 to v2 to v3 in memory")
 	expect(player.load_slot("manual6") and game.run.mode == "prologue" and game.run.essay == "",
 		"load a v1 slot with an empty argument")
 	expect(FileAccess.get_file_as_string(legacy_path) == fixture, "loading preserves the v1 file")

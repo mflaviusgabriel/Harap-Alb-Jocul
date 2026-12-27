@@ -3,6 +3,7 @@ extends RefCounted
 const Battle = preload("res://battle.gd")
 const MODES := ["prologue", "scene", "revisit", "between", "fight", "ending",
 	"quiz", "quiz-feedback", "results"]
+const ESSAY_DEFAULT := {"prompt":"argument", "mode":"simulation", "submitted":[]}
 
 
 static func integer(value: Variant, low: int, high: int) -> bool:
@@ -39,6 +40,8 @@ static func capture(run) -> Dictionary:
 	state.merge({
 		"completed":run.completed, "decisions":run.decisions.duplicate(true),
 		"answers":run.answers.duplicate(), "essay":run.essay,
+		"essay_practice":{"prompt":run.essay_prompt, "mode":run.essay_mode,
+			"submitted":run.essay_submitted.duplicate()},
 		"feedback":run.feedback, "tone":run.feedback_tone,
 		"resume":resume, "battle":run._battle.to_save() if run._battle else {},
 	})
@@ -103,6 +106,17 @@ static func restored(state: Dictionary, template) -> Variant:
 	var essay: Variant = state.get("essay", "")
 	if not essay is String:
 		return null
+	var practice: Variant = state.get("essay_practice", ESSAY_DEFAULT)
+	var prompts: Dictionary = story.get("essay_practice", {"argument":{}})
+	if not practice is Dictionary or not practice.get("prompt") is String \
+			or not prompts.has(practice.prompt) or practice.get("mode") not in ["simulation", "free"] \
+			or not practice.get("submitted") is Array or practice.submitted.size() > prompts.size():
+		return null
+	var seen := {}
+	for prompt in practice.submitted:
+		if not prompt is String or not prompts.has(prompt) or seen.has(prompt):
+			return null
+		seen[prompt] = true
 	if not valid_feedback(state) or state.answers.size() > question_count:
 		return null
 	for i in state.answers.size():
@@ -120,6 +134,9 @@ static func restored(state: Dictionary, template) -> Variant:
 	model.completed = completed
 	model.answers = state.answers.map(func(n): return int(n))
 	model.essay = essay
+	model.essay_prompt = practice.prompt
+	model.essay_mode = practice.mode
+	model.essay_submitted = practice.submitted.duplicate()
 	model.feedback = state.feedback
 	model.feedback_tone = state.tone
 	for i in completed:
