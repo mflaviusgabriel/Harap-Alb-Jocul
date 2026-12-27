@@ -16,10 +16,16 @@ var observation_sources: Dictionary = {}
 var answers: Array = []
 var feedback := ""
 var feedback_tone := ""
-var essay := ""
 var essay_prompt := "argument"
 var essay_mode := "simulation"
-var essay_submitted: Array = []
+var drafts := {}
+var attempts := {}
+var recovered := ""
+var essay: String:
+	get:
+		return drafts.get(essay_prompt, "")
+	set(value):
+		drafts[essay_prompt] = value
 var resume: Dictionary = {}
 var _battle: Battle
 

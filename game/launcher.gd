@@ -18,6 +18,9 @@ var reduced := false
 var lite := false
 var subtitles := true
 var volume := 1.0
+var muted := false
+var mix := {"music":1.0, "effects":1.0, "voice":1.0}
+var motion: CheckBox
 var seen := false
 var intro_policy := 0
 var intro_options: OptionButton
@@ -44,11 +47,18 @@ func _ready() -> void:
 		reduced = prefs.get_value("intro", "reduced", false) == true
 		lite = prefs.get_value("intro", "lite", false) == true
 		subtitles = prefs.get_value("intro", "subtitles", true) == true
-		volume = clampf(float(prefs.get_value("intro", "volume", 1.0)), 0.0, 1.0)
+		volume = _level(prefs.get_value("intro", "volume", 1.0))
+		muted = prefs.get_value("audio", "muted", false) == true
+		for key in mix:
+			mix[key] = _level(prefs.get_value("audio", key, 1.0))
 	reduced = reduced or "--reduced" in arguments
 	lite = lite or "--lite" in arguments
 	_build_controls()
 	_play(not private_run and (intro_policy == 2 or (intro_policy == 1 and seen) or "--menu" in arguments))
+
+
+func _level(value: Variant) -> float:
+	return clampf(value, 0.0, 1.0) if (value is float or value is int) and is_finite(value) else 1.0
 
 
 func _save() -> void:
@@ -61,16 +71,41 @@ func _save() -> void:
 	prefs.set_value("intro", "lite", lite)
 	prefs.set_value("intro", "subtitles", subtitles)
 	prefs.set_value("intro", "volume", volume)
+	prefs.set_value("audio", "muted", muted)
+	for key in mix:
+		prefs.set_value("audio", key, mix[key])
 	if prefs.save(settings_path) != OK:
 		push_warning("Preferințele introducerii nu au putut fi salvate.")
 
 
+func _sync_game() -> void:
+	var levels := mix.duplicate()
+	levels.master = volume
+	game.apply_preferences(levels, muted, reduced)
+
+
+func _update_options() -> void:
+	volume = game.levels.master
+	muted = game.sound_muted
+	reduced = game.reduced_motion
+	for key in mix:
+		mix[key] = game.levels[key]
+	if bar:
+		level.set_value_no_signal(0.0 if muted else volume * 100)
+		motion.set_pressed_no_signal(reduced)
+	_save()
+
+
 func _load_game(interactive := true) -> void:
 	if game:
+		_sync_game()
 		return
 	game = load("res://main.tscn").instantiate()
 	game.player_controls = not "--prezentare-automata" in arguments
 	add_child(game)
+	if interactive:
+		_sync_game()
+		game.preferences_changed.connect(_update_options)
 	if game.player_controls:
 		game.return_to_menu_requested.connect(_return_to_menu)
 		game.player.loaded.connect(_enter_game)
@@ -130,8 +165,6 @@ func _on_action(id: String) -> void:
 			film.set_menu_enabled(false)
 			_load_game()
 			game.process_mode = Node.PROCESS_MODE_INHERIT
-			for motion in game.audio_options.find_children("*", "CheckButton", true, false):
-				motion.button_pressed = reduced
 			if id == "start":
 				_enter_game()
 				game.actions.get_child(0).pressed.emit()
@@ -139,7 +172,6 @@ func _on_action(id: String) -> void:
 				game.actions.get_child(1).pressed.emit()
 		"continue", "load":
 			_load_game()
-			game.reduced_motion = reduced
 			game.process_mode = Node.PROCESS_MODE_INHERIT
 			if id == "continue":
 				if not game.player.resume_latest():
@@ -192,7 +224,8 @@ func _start_film() -> void:
 		film.start_menu(reduced, lite)
 	else:
 		film.start(voice, reduced, lite)
-	film.set_volume(volume)
+	film.set_volume(0.0 if muted else volume)
+	film.score.set_mix(mix)
 
 
 func _finish(instant := true) -> void:
@@ -219,10 +252,10 @@ func _dismiss() -> void:
 
 
 func _apply_options() -> void:
-	if in_menu:
-		film.apply_options(reduced, lite)
-	else:
-		_start_film()
+	film.apply_options(reduced, lite)
+	if not in_menu:
+		# The illustration still needs the ink transition until the menu appears.
+		film.portal.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 
 
 func _input(event: InputEvent) -> void:
@@ -245,7 +278,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_load_game()
 		game.process_mode = Node.PROCESS_MODE_INHERIT
-		game.reduced_motion = reduced
 		if not game.player.load_slot("quick"):
 			_on_action("load")
 
@@ -290,24 +322,30 @@ func _build_controls() -> void:
 	level = HSlider.new()
 	level.custom_minimum_size.x = 130
 	level.max_value = 100
-	level.value = volume * 100
+	level.value = 0.0 if muted else volume * 100
 	level.value_changed.connect(func(value: float):
+		muted = false
 		volume = value / 100.0
 		film.set_volume(volume)
+		_save()
 	)
 	row.add_child(level)
 	_check(row, "Subtitrări", subtitles, func(value: bool):
 		subtitles = value
 		film.subtitles = value
+		_save()
 	)
-	_check(row, "Mișcare redusă", reduced, func(value: bool):
+	motion = _check(row, "Mișcare redusă", reduced, func(value: bool):
 		reduced = value
+		_save()
 		_apply_options()
-	).tooltip_text = "În timpul filmului, reia introducerea cu noua mișcare"
+	)
+	motion.tooltip_text = "Reduce animațiile în introducere și în joc"
 	_check(row, "Mod simplificat", lite, func(value: bool):
 		lite = value
+		_save()
 		_apply_options()
-	).tooltip_text = "În timpul filmului, reia introducerea cu noul nivel de detaliu"
+	).tooltip_text = "Reduce detaliile introducerii și ale meniului"
 	intro_options = OptionButton.new()
 	intro_options.tooltip_text = "Când se redă introducerea"
 	for setting in ["Întotdeauna", "Doar la prima pornire", "Dezactivată"]:

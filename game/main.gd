@@ -110,6 +110,10 @@ var guide: Guide
 var sound: Soundtrack
 var sound_button: Button
 var sound_muted := false
+signal preferences_changed
+var levels := {"master":1.0, "music":1.0, "effects":1.0, "voice":1.0}
+var volume_controls := {}
+var motion: CheckButton
 var serif := SystemFont.new()
 var reading_history: Array[Dictionary] = []
 var read_pages: Dictionary = {}
@@ -170,7 +174,13 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _closing and is_instance_valid(sound):
+		if player_controls and is_instance_valid(player) and visible:
+			if is_instance_valid(essay_input):
+				run.essay = essay_input.text
+			if not player.save_on_exit():
+				return
 		_closing = true
+		get_tree().paused = true
 		sound.set_muted(true)
 		# Let the audio mixer retire the stopped streams before SceneTree teardown.
 		await get_tree().create_timer(0.25, true, false, true).timeout
@@ -710,9 +720,43 @@ func preview_guided_turn(command: String, before: Dictionary, cue: String) -> vo
 
 func toggle_sound() -> void:
 	sound_muted = not sound_muted
-	sound.set_muted(sound_muted)
+	_apply_audio()
+	preferences_changed.emit()
+
+
+func _apply_audio() -> void:
+	sound.set_music_volume(levels.master * levels.music)
+	sound.set_effects_volume(levels.master * levels.effects)
+	sound.set_voice_volume(levels.master * levels.voice)
+	sound.set_muted(sound_muted or not visible)
 	sound_button.text = "Sunet oprit" if sound_muted else "Sunet pornit"
 	guide.sound_button.text = sound_button.text
+
+
+func apply_preferences(mix: Dictionary, muted: bool, reduced: bool) -> void:
+	levels = mix.duplicate()
+	for key in levels:
+		volume_controls[key].set_value_no_signal(levels[key])
+	sound_muted = muted
+	_apply_audio()
+	motion.set_pressed_no_signal(reduced)
+	_apply_motion(reduced)
+
+
+func _apply_motion(enabled: bool) -> void:
+	reduced_motion = enabled
+	if enabled:
+		_settle_plate()
+	battle_stage.set_reduced_motion(enabled)
+	well_stage.set_reduced(enabled)
+
+
+func _change_volume(value: float, key: String) -> void:
+	levels[key] = value
+	if key == "master":
+		sound_muted = false
+	_apply_audio()
+	preferences_changed.emit()
 
 
 func build_audio_options() -> void:
@@ -730,23 +774,21 @@ func build_audio_options() -> void:
 	audio_options.add_child(card)
 	card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var options := column(card, 8)
-	for setting in [["Muzică", sound.set_music_volume], ["Efecte și ambianță", sound.set_effects_volume], ["Voce · dacă există înregistrări", sound.set_voice_volume]]:
+	for setting in [["Volum general", "master"], ["Muzică", "music"], ["Efecte și ambianță", "effects"], ["Voce în scene · dacă există", "voice"]]:
 		options.add_child(label(setting[0], 18, INK))
 		var slider := HSlider.new()
 		slider.max_value = 1.0
-		slider.step = 0.05
+		slider.step = 0.01
 		slider.value = 1.0
 		slider.custom_minimum_size.y = 24
-		slider.value_changed.connect(setting[1])
+		volume_controls[setting[1]] = slider
+		slider.value_changed.connect(_change_volume.bind(setting[1]))
 		options.add_child(slider)
-	var motion := CheckButton.new()
+	motion = CheckButton.new()
 	motion.text = "Mișcare redusă"
 	motion.toggled.connect(func(enabled: bool):
-		reduced_motion = enabled
-		if enabled:
-			_settle_plate()
-		battle_stage.set_reduced_motion(enabled)
-		well_stage.set_reduced(enabled)
+		_apply_motion(enabled)
+		preferences_changed.emit()
 	)
 	options.add_child(motion)
 	var mute := button("Comută sunetul")
@@ -759,7 +801,7 @@ func build_audio_options() -> void:
 
 func open_audio_options() -> void:
 	if not battle_busy:
-		audio_options.popup_centered(Vector2i(450, 390))
+		audio_options.popup_centered(Vector2i(450, 465))
 
 
 func close_audio_options() -> void:
@@ -1573,7 +1615,10 @@ func show_results() -> void:
 	essay.custom_minimum_size.y = 90
 	essay.placeholder_text = "Idee → exemplu → explicație"
 	essay.text = run.essay
-	essay.text_changed.connect(func(): run.essay = essay.text)
+	essay.text_changed.connect(func():
+		if essay == essay_input:
+			run.essay = essay.text
+	)
 	essay.gui_input.connect(leave_essay_with_tab.bind(essay))
 	if final_evaluation:
 		show_essay_practice(essay)
@@ -1605,7 +1650,7 @@ func show_results() -> void:
 
 func essay_journal_locked() -> bool:
 	return run.mode == "results" and not run.at_poiana_checkpoint() \
-		and run.essay_mode == "simulation" and run.essay_prompt not in run.essay_submitted
+		and run.essay_mode == "simulation" and run.essay_prompt not in run.attempts
 
 
 func show_essay_practice(essay: TextEdit) -> void:
@@ -1650,6 +1695,36 @@ func show_essay_practice(essay: TextEdit) -> void:
 	show_model.name = "EssayModel"
 	show_model.toggle_mode = true
 	tools.add_child(show_model)
+	var first := button("Prima încercare")
+	first.toggle_mode = true
+	tools.add_child(first)
+	var archive := TextEdit.new()
+	archive.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	archive.custom_minimum_size.y = 126
+	archive.editable = false
+	archive.hide()
+	copy.add_child(archive)
+	first.toggled.connect(func(open: bool):
+		archive.visible = open
+		if open:
+			archive.text = run.attempts[run.essay_prompt]
+	)
+	if not run.recovered.is_empty():
+		var legacy := button("Ciornă veche")
+		legacy.name = "LegacyDraft"
+		legacy.toggle_mode = true
+		tools.add_child(legacy)
+		var note := label("Cerință necunoscută. Copiază textul în rubrica potrivită.", 18, LIGHT_INK)
+		note.hide()
+		copy.add_child(note)
+		var recovered := archive.duplicate(0) as TextEdit
+		recovered.name = "LegacyText"
+		recovered.text = run.recovered
+		copy.add_child(recovered)
+		legacy.toggled.connect(func(open: bool):
+			note.visible = open
+			recovered.visible = open
+		)
 	var revision := label("", 19, LIGHT_INK)
 	copy.add_child(revision)
 	var model := label("", 19, DOCK_MUTED)
@@ -1670,6 +1745,8 @@ func show_essay_practice(essay: TextEdit) -> void:
 		if entry.has("guidance"):
 			guidance.text += "\n" + entry.guidance
 		submit.visible = locked
+		first.visible = run.attempts.get(run.essay_prompt) is String
+		first.button_pressed = false
 		show_model.disabled = locked
 		show_model.set_pressed_no_signal(false)
 		show_model.text = "Vezi un model de răspuns"
@@ -1679,10 +1756,14 @@ func show_essay_practice(essay: TextEdit) -> void:
 		revision.visible = not locked
 		journal_button.disabled = locked
 	prompt.item_selected.connect(func(index: int):
+		run.essay = essay.text
 		run.essay_prompt = keys[index]
+		essay.text = run.essay
+		essay.clear_undo_history()
 		refresh.call()
 	)
 	mode.item_selected.connect(func(index: int):
+		run.essay = essay.text
 		run.essay_mode = "simulation" if index == 0 else "free"
 		refresh.call()
 	)
@@ -1692,9 +1773,9 @@ func show_essay_practice(essay: TextEdit) -> void:
 			guidance.text = "Scrie o primă încercare înainte să deschizi modelul."
 			essay.grab_focus()
 			return
-		run.essay_submitted.append(run.essay_prompt)
+		run.attempts[run.essay_prompt] = essay.text
 		if player_controls and not player.save_results():
-			run.essay_submitted.erase(run.essay_prompt)
+			run.attempts.erase(run.essay_prompt)
 			return
 		refresh.call()
 		show_model.grab_focus()
@@ -1703,6 +1784,18 @@ func show_essay_practice(essay: TextEdit) -> void:
 		model.text = prompts[run.essay_prompt].model if open else ""
 		model.visible = open
 		show_model.text = "Ascunde modelul" if open else "Vezi un model de răspuns"
+	)
+	show_model.gui_input.connect(func(event: InputEvent):
+		if not show_model.button_pressed or not event is InputEventKey or not event.pressed:
+			return
+		var bar := reading_scroll.get_v_scroll_bar()
+		match event.keycode:
+			KEY_HOME: bar.value = 0
+			KEY_END: bar.value = bar.max_value
+			KEY_PAGEUP: bar.value -= bar.page * 0.9
+			KEY_PAGEDOWN: bar.value += bar.page * 0.9
+			_: return
+		show_model.accept_event()
 	)
 	refresh.call()
 

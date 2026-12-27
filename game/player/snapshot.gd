@@ -39,9 +39,9 @@ static func capture(run) -> Dictionary:
 		resume.merge({"feedback":run.resume.feedback, "tone":run.resume.tone})
 	state.merge({
 		"completed":run.completed, "decisions":run.decisions.duplicate(true),
-		"answers":run.answers.duplicate(), "essay":run.essay,
+		"answers":run.answers.duplicate(),
 		"essay_practice":{"prompt":run.essay_prompt, "mode":run.essay_mode,
-			"submitted":run.essay_submitted.duplicate()},
+			"drafts":run.drafts.duplicate(), "attempts":run.attempts.duplicate(), "recovered":run.recovered},
 		"feedback":run.feedback, "tone":run.feedback_tone,
 		"resume":resume, "battle":run._battle.to_save() if run._battle else {},
 	})
@@ -102,21 +102,27 @@ static func restored(state: Dictionary, template) -> Variant:
 	if not state.get("decisions") is Dictionary or not state.get("answers") is Array \
 			or not state.get("resume") is Dictionary or not state.get("battle") is Dictionary:
 		return null
-	# Checkpoints in older histories may lack the argument.
-	var essay: Variant = state.get("essay", "")
-	if not essay is String:
-		return null
+	# History checkpoints predate the final evaluation and may only hold a Poiana argument.
 	var practice: Variant = state.get("essay_practice", ESSAY_DEFAULT)
+	if practice is Dictionary and practice.get("submitted") == [] and not review:
+		var legacy: Variant = state.get("essay", "")
+		if not legacy is String:
+			return null
+		practice = {"prompt":"argument", "mode":"simulation", "attempts":{}, "recovered":"",
+			"drafts":{} if legacy.is_empty() else {"argument":legacy}}
 	var prompts: Dictionary = story.get("essay_practice", {"argument":{}})
 	if not practice is Dictionary or not practice.get("prompt") is String \
 			or not prompts.has(practice.prompt) or practice.get("mode") not in ["simulation", "free"] \
-			or not practice.get("submitted") is Array or practice.submitted.size() > prompts.size():
+			or not practice.get("drafts") is Dictionary or not practice.get("attempts") is Dictionary \
+			or not practice.get("recovered") is String:
 		return null
-	var seen := {}
-	for prompt in practice.submitted:
-		if not prompt is String or not prompts.has(prompt) or seen.has(prompt):
+	for key in practice.drafts:
+		if not prompts.has(key) or not practice.drafts[key] is String:
 			return null
-		seen[prompt] = true
+	for key in practice.attempts:
+		var attempt: Variant = practice.attempts[key]
+		if not prompts.has(key) or (attempt != null and (not attempt is String or attempt.strip_edges().is_empty())):
+			return null
 	if not valid_feedback(state) or state.answers.size() > question_count:
 		return null
 	for i in state.answers.size():
@@ -133,10 +139,11 @@ static func restored(state: Dictionary, template) -> Variant:
 	model.choice_index = at.choice
 	model.completed = completed
 	model.answers = state.answers.map(func(n): return int(n))
-	model.essay = essay
+	model.drafts = practice.drafts.duplicate()
+	model.attempts = practice.attempts.duplicate()
+	model.recovered = practice.recovered
 	model.essay_prompt = practice.prompt
 	model.essay_mode = practice.mode
-	model.essay_submitted = practice.submitted.duplicate()
 	model.feedback = state.feedback
 	model.feedback_tone = state.tone
 	for i in completed:

@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Snapshot = preload("res://player/snapshot.gd")
-const VERSION := 3
+const VERSION := 4
 const MAX_BYTES := 2_000_000
 
 var directory := "user://player-saves/"
@@ -35,14 +35,18 @@ func _read(path: String) -> Dictionary:
 		return {"status":"corrupt"}
 	if data.schema_version == 1:
 		data = _migrate_v1(data)
-	if data.schema_version == 2:
+	var argument_only: bool = data.schema_version == 2
+	if argument_only:
 		data = _migrate_v2(data)
-	if not Snapshot.integer(data.get("order"), 0, 9_000_000_000_000_000) \
+	if data.schema_version == 3:
+		data = _migrate_v3(data, argument_only)
+	if data.schema_version != VERSION or not Snapshot.integer(data.get("order"), 0, 9_000_000_000_000_000) \
 			or not Snapshot.integer(data.get("unix"), 0, 99_999_999_999) \
 			or not data.get("title") is String or data.title.length() > 160 \
 			or not data.get("thumbnail") is String or data.thumbnail.length() > 200000 \
-			or not data.player.state.get("essay") is String \
-			or not data.player.state.get("essay_practice") is Dictionary or not validate.call(data.player):
+			or data.player.state.has("essay") \
+			or not data.player.state.get("essay_practice") is Dictionary \
+			or data.player.state.essay_practice.has("submitted") or not validate.call(data.player):
 		return {"status":"corrupt"}
 	return {"status":"ok", "data":data}
 
@@ -58,6 +62,36 @@ func _migrate_v2(data: Dictionary) -> Dictionary:
 	var migrated := data.duplicate(true)
 	migrated.player.state["essay_practice"] = Snapshot.ESSAY_DEFAULT.duplicate(true)
 	migrated.schema_version = 3
+	return migrated
+
+
+func _migrate_v3(data: Dictionary, argument_only: bool) -> Dictionary:
+	var migrated := data.duplicate(true)
+	var state: Dictionary = migrated.player.state
+	var old: Variant = state.get("essay_practice")
+	if not old is Dictionary or not old.get("submitted") is Array or not state.get("essay") is String:
+		return data
+	var attempts := {}
+	for key in old.submitted:
+		if not key is String or attempts.has(key):
+			return data
+		# Legacy slots remember the unlock, never the text actually submitted.
+		attempts[key] = null
+	var drafts := {}
+	var recovered := ""
+	if not state.essay.is_empty():
+		# Before the final evaluation only the Poiana argument was editable.
+		# In v3 the last selector in results need not be the authoring prompt.
+		var origin: Variant = state.get("resume") if state.get("mode") == "revisit" else state
+		if not argument_only and origin is Dictionary and origin.get("mode") == "results" \
+				and origin.get("scene") != "poiana-albine":
+			recovered = state.essay
+		else:
+			drafts.argument = state.essay
+	state.erase("essay")
+	state.essay_practice = {"prompt":old.get("prompt"), "mode":old.get("mode"),
+		"attempts":attempts, "drafts":drafts, "recovered":recovered}
+	migrated.schema_version = 4
 	return migrated
 
 

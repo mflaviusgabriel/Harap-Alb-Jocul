@@ -8,6 +8,7 @@ const DAWN := preload("res://sound/zori.wav")
 const PAPER := preload("res://sound/file.wav")
 var duration: float = REFERENCE
 var _volume := 1.0
+var _channels := {"music":1.0, "effects":1.0, "voice":1.0}
 var _previous := -1.0
 var _starts: Dictionary[AudioStreamPlayer, float] = {}
 var _levels: Dictionary[AudioStreamPlayer, float] = {}
@@ -87,8 +88,22 @@ func _repeat(group: String, clip: AudioStream, db: float, delay: float, period: 
 func cue() -> void:
 	if _menu and _volume > 0.0:
 		_rustle = 1.0
-		_paper.volume_linear = _volume * _levels[_paper]
+		_paper.volume_linear = _gain(_paper)
 		_paper.play()
+
+
+func set_mix(levels: Dictionary) -> void:
+	_channels = levels.duplicate()
+	set_volume(_volume)
+
+
+func _gain(player: AudioStreamPlayer) -> float:
+	var key := "effects"
+	if player.bus == &"IntroNarator":
+		key = "voice"
+	elif player.bus == &"IntroMuzica":
+		key = "music"
+	return _volume * _levels[player] * _channels[key]
 
 
 func set_volume(v: float) -> void:
@@ -102,17 +117,17 @@ func _mix(t: float) -> void:
 	var duck := smoothstep(9.56, 10.0, t) * (1.0 - smoothstep(end_line, end_line + 0.62, t))
 	var elapsed := maxf(0.0, t - _origin) if _origin >= 0.0 else 0.0
 	for player in _starts:
-		var gain := _volume * _levels[player]
+		var gain := _gain(player)
 		if _periods.has(player):
 			var age := fposmod(elapsed - _starts[player], _periods[player])
 			var ramp := 2.7 if player.stream == WIND else 0.55
 			gain *= smoothstep(0.0, ramp, age)
 		elif _instant:
 			gain *= 1.0 - smoothstep(0.0, 0.1, elapsed)
-		elif _spoken and player.bus in [&"IntroMuzica", &"IntroAmbianta"]:
+		elif _spoken and _channels.voice > 0.0 and player.bus in [&"IntroMuzica", &"IntroAmbianta"]:
 			gain *= lerpf(1.0, 0.58, duck)
 		player.volume_linear = gain
-	_paper.volume_linear = _volume * _levels[_paper] * _rustle
+	_paper.volume_linear = _gain(_paper) * _rustle
 
 
 func tick(t: float) -> void:

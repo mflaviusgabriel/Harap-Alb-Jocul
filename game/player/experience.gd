@@ -20,6 +20,7 @@ var can_save := false
 var pending_slot := ""
 var thumbnail := ""
 var previous_auto := ""
+var saved_state := {}
 var restore_frame := 0
 var restoring := false
 var next_click := 0
@@ -59,6 +60,7 @@ func setup(owner_ui) -> void:
 func reset() -> void:
 	end_inline_review()
 	trail.clear()
+	saved_state = {}
 	previous_auto = ""
 	restore_frame = 0
 
@@ -221,13 +223,25 @@ func autosave() -> void:
 func save_results() -> bool:
 	var slot := store.rotate()
 	if slot.is_empty() or _save(slot, grab_thumbnail()) != OK:
-		_message("Salvarea nu a reușit. Argumentul este încă editabil. Încearcă din nou.")
+		_message("Salvarea a eșuat. Progresul rămâne în joc. Încearcă din nou.")
 		return false
 	return true
 
 
 func _save(slot: String, thumb: String) -> Error:
-	return store.write(slot, capture(), game.heading.text, thumb)
+	var payload := capture()
+	var result := store.write(slot, payload, game.heading.text, thumb)
+	if result == OK:
+		saved_state = payload.state
+	return result
+
+
+func save_on_exit() -> bool:
+	if game.run.mode == "intro" or game.showcase_active or game.guide.visible:
+		return true
+	if saved_state == Snapshot.capture(game.run):
+		return true
+	return save_results()
 
 
 func grab_thumbnail() -> String:
@@ -406,6 +420,7 @@ func restore(data: Dictionary) -> bool:
 	restored_voice = data.voice
 	game.sound.interrupt_reading()
 	game.run = model
+	saved_state = Snapshot.capture(model)
 	game.showcase_active = false
 	game.audio_page = ""
 	game.art_only = data.art_only

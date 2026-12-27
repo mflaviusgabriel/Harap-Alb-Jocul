@@ -8,7 +8,7 @@ Parcurge drumul lui Harap-Alb de la casa craiului până la nuntă. Alege ce obs
 
 Deschide `Installer.exe` și pornește **Harap-Alb** din meniul Start. Pentru ediția portabilă, extrage arhiva și deschide `Harap-Alb.exe`. Vezi [instrucțiunile de pornire](distributie/Pornire.md) pentru comenzi, salvări și dezinstalare.
 
-Poiana încheie primul capitol. Poți recapitula acolo sau poți continua spre Gerilă. Evaluarea finală se deschide după nuntă. Rezultatele păstrează răspunsurile și argumentul scris.
+Poiana încheie primul capitol. Poți recapitula acolo sau poți continua spre Gerilă. După nuntă, răspunde la 12 întrebări și încearcă Atelierul BAC. Argument, Basm, Personaj și Relație au ciorne separate. Poți redacta fără model sau poți studia cele trei eseuri de peste 400 de cuvinte. La închidere, jocul salvează automat progresul. Dacă o ciornă veche nu are o cerință identificabilă, o poți recupera în atelier.
 
 ## Capturi din v1.0.0
 
@@ -20,6 +20,14 @@ Poiana încheie primul capitol. Poți recapitula acolo sau poți continua spre G
 
 Importă `game/project.godot` în Godot 4.6.3 Standard, cu GL Compatibility, apoi pornește proiectul cu F5. Exportul Windows x64 folosește profilul **Windows Desktop** și template-urile aceleiași versiuni Godot.
 
-Pentru a construi installerul și arhiva portabilă dintr-un export auditat, rulează `python distributie/pack.py --help`. Scriptul verifică hashul executabilului și folosește NSIS 3 pentru installer.
+Dintr-un checkout curat, cu Python 3.11+, Godot portabil cu șablonul Windows x64 în editor_data și rcedit-x64 din pachetul npm rcedit 4.0.1, rulează în PowerShell cu un director nou de ieșire
+
+```powershell
+python -B distributie/verify.py $Godot $Rcedit $Output
+```
+
+Comanda importă proiectul din HEAD, rulează testele, exportă și compară inventarul PCK cu MEDIA.csv și distributie/runtime.txt. Verificarea finală se oprește în lipsa replicii V9. Până la clarificarea drepturilor, doar pentru verificări interne cu subtitrări, adaugă `--preview`. Presetul exclude V9, vocile de scenă, testele, uneltele și materialele private. Nu include în Git înregistrări de lucru.
+
+Pentru installer și arhiva portabilă, rulează `python distributie/pack.py --help`. Scriptul verifică hashul executabilului și folosește NSIS 3. Pachetele sunt nesemnate.
 
 Vezi [creditele și licențele resurselor](CREDITS.md) și [licența motorului Godot](Godot-LICENSE.txt). Proiectul nu are o licență open-source generală.

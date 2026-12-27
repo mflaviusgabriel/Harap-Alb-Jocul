@@ -40,6 +40,10 @@ func run() -> void:
 				narrators += 1
 				verify(stem.playing and score._starts[stem] == 10.0, "replica la deschiderea cărții")
 		verify(narrators == int(active), "un singur narator la reluare")
+		score.set_mix({"voice":0.0, "music":0.0, "effects":0.0})
+		for stem in score._starts:
+			verify(stem.volume_linear < 0.00001, "mixer intro " + str(stem.bus))
+		score.set_mix({"voice":1.0, "music":1.0, "effects":1.0})
 		verify(absf(wind.volume_linear / original - (0.58 if active else 1.0)) < 0.01, "duck")
 		score.tick(11.0 + score.duration)
 		verify(is_equal_approx(wind.volume_linear, original), "release")

@@ -226,11 +226,16 @@ func practice_essay(game) -> void:
 	expect(prompts.item_count == 4 and mode.item_count == 2, "Argument and three practices in two modes")
 	var essay: TextEdit = game.essay_input
 	var draft := "Două secvențe, aceeași trăsătură. Și o explicație."
-	essay.text = draft
+	essay.text = "Argument propriu"
+	prompts.select(1)
+	prompts.item_selected.emit(1)
+	expect(essay.text.is_empty(), "Basm starts blank")
+	essay.text = "Basm propriu"
 	prompts.select(2)
 	prompts.item_selected.emit(2)
 	await process_frame
-	expect(essay.text == draft and show_model.disabled, "Choosing Personaj keeps the draft and locks its model")
+	expect(essay.text.is_empty() and show_model.disabled, "Choosing Personaj isolates the draft and locks its model")
+	essay.text = draft
 	var store = game.player.store
 	var normal: String = store.directory
 	var blocked := normal + "-essay-blocked"
@@ -250,11 +255,19 @@ func practice_essay(game) -> void:
 	await click(submit)
 	expect(not show_model.disabled and not game.journal_button.disabled, "Saved attempt unlocks model and journal")
 	var saved: Dictionary = store.latest().get("data", {}).get("player", {})
-	expect(saved.get("state", {}).get("essay") == draft, "First attempt writes the exact draft")
+	expect(saved.get("state", {}).get("essay_practice", {}).get("attempts", {}).get("personaj") == draft,
+		"First attempt writes the exact draft")
+	essay.text = "Personaj revizuit"
 	prompts.select(3)
 	prompts.item_selected.emit(3)
 	await process_frame
-	expect(show_model.disabled and essay.text == draft, "Relație is a separate first attempt")
+	expect(show_model.disabled and essay.text.is_empty(), "Relație is a separate first attempt")
+	game.reading_scroll.ensure_control_visible(submit)
+	await process_frame
+	await click(submit)
+	expect(show_model.disabled and essay.has_focus(), "Cannot submit Personaj as Relație")
+	essay.insert_text_at_caret("Relație proprie")
+	await process_frame
 	mode.select(1)
 	mode.item_selected.emit(1)
 	await process_frame
@@ -264,5 +277,38 @@ func practice_essay(game) -> void:
 	expect(toast.text == "Salvat local" and toast.get_line_count() == 1,
 		"The quick-save toast fits on one line")
 	await press(KEY_F9)
-	expect(game.run.essay == draft and game.run.essay_prompt == "relatie" and game.run.essay_mode == "free"
-		and game.run.essay_submitted == ["personaj"], "F9 restores the shared draft, selectors and first attempts")
+	var practice: Dictionary = game.player.capture().state.essay_practice
+	expect(game.run.essay == "Relație proprie" and game.run.essay_prompt == "relatie" and game.run.essay_mode == "free"
+		and practice.get("attempts") == {"personaj":draft}, "F9 restores selectors and exact first attempt")
+	expect(practice.get("drafts") == {"argument":"Argument propriu", "basm":"Basm propriu",
+		"personaj":"Personaj revizuit", "relatie":"Relație proprie"}, "F9 restores four independent revisions")
+	await check_models(game)
+
+
+func check_models(game) -> void:
+	var prompts := game.find_child("EssayPrompt", true, false) as OptionButton
+	var show_model := game.find_child("EssayModel", true, false) as Button
+	var scroll: ScrollContainer = game.reading_scroll
+	var bar := scroll.get_v_scroll_bar()
+	for index in [1,2,3]:
+		prompts.select(index)
+		prompts.item_selected.emit(index)
+		await process_frame
+		show_model.grab_focus()
+		await press(KEY_ENTER)
+		await press(KEY_END)
+		expect(show_model.button_pressed and scroll.scroll_vertical >= bar.max_value - bar.page - 1,
+			"End reaches last line of model %s" % index)
+		await press(KEY_HOME)
+		expect(scroll.scroll_vertical == 0, "Home returns to prompt")
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		event.position = scroll.get_global_rect().position + Vector2(8,10)
+		for i in 80:
+			for down in [true, false]:
+				event.pressed = down
+				root.push_input(event, true)
+			if scroll.scroll_vertical >= bar.max_value - bar.page - 1:
+				break
+		expect(scroll.scroll_vertical >= bar.max_value - bar.page - 1, "Mouse reaches last line of model %s" % index)
+		await press(KEY_ENTER)

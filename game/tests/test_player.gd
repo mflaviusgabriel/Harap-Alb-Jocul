@@ -300,9 +300,35 @@ func exercise() -> void:
 	game.reset_run()
 	await load_essay()
 	var legacy_path: String = player.store._path("manual6")
+	var old: Dictionary = player.store.read("quick").data
+	old.schema_version = 3
+	old.player.state.essay = ESSAY_SAMPLE
+	old.player.state.essay_practice = {"prompt":"relatie", "mode":"free", "submitted":["personaj"]}
+	var original := JSON.stringify(old)
+	file_text(legacy_path, original)
+	expect(player.load_slot("manual6") and game.run.essay == "", "Unknown v3 answer isn't assigned by selector")
+	var practice: Dictionary = player.capture().state.essay_practice
+	expect(practice.get("recovered") == ESSAY_SAMPLE and practice.get("drafts") == {}
+		and practice.get("attempts") == {"personaj":null}, "Keep ambiguous text and old submission flags separately")
+	expect(FileAccess.get_file_as_string(legacy_path) == original, "No destructive migration on read")
+	var legacy_button := game.find_child("LegacyDraft", true, false) as Button
+	if legacy_button:
+		legacy_button.grab_focus()
+		await press(KEY_ENTER)
+		var legacy_text := game.find_child("LegacyText", true, false) as TextEdit
+		expect(legacy_text != null and legacy_text.is_visible_in_tree() and not legacy_text.editable
+			and legacy_text.text == ESSAY_SAMPLE, "Recovered v3 text is visible and selectable")
+	else:
+		expect(false, "Recovered v3 draft is accessible")
+	expect(player.store.write("manual6",player.capture(),"Migrat","") == OK and
+		FileAccess.get_file_as_string(legacy_path + ".bak") == original, "First v4 write preserves v3 backup")
+	old.schema_version = 2
+	old.player.state.erase("essay_practice")
+	file_text(legacy_path, JSON.stringify(old))
+	expect(player.load_slot("manual6") and game.run.essay == ESSAY_SAMPLE, "v2 had only the argument")
 	file_text(legacy_path, fixture)
 	var migrated: Dictionary = player.store.read("manual6")
-	expect(migrated.get("data", {}).get("schema_version") == 3, "migrate v1 to v2 to v3 in memory")
+	expect(migrated.get("data", {}).get("schema_version") == 4, "migrate v1 to v2 to v3 to v4 in memory")
 	expect(player.load_slot("manual6") and game.run.mode == "prologue" and game.run.essay == "",
 		"load a v1 slot with an empty argument")
 	expect(FileAccess.get_file_as_string(legacy_path) == fixture, "loading preserves the v1 file")
@@ -311,7 +337,7 @@ func exercise() -> void:
 	expect(player.store.read("manual6").status == "recovered" and player.load_slot("manual6"),
 		"recover a v1 backup")
 	var invalid: Dictionary = player.capture()
-	invalid.state.essay = 7
+	invalid.state.essay_practice.drafts.argument = 7
 	expect(player.store.write("manual6", invalid, "Invalid", "") != OK
 		and player.store.read("manual6").status == "recovered", "reject a non-text argument and preserve the backup")
 	for file in DirAccess.get_files_at(player.store.directory):
