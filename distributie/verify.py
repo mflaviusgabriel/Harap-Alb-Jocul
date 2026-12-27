@@ -16,6 +16,8 @@ from pack import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = "b8dda19cd775798beeca7b4bf6fe2d27580d38d7d8c833ea173f7a1ba529d9cb"
+INTRO = "sound/V9.wav"
+INTRO_SHA = "06338df1397d780e91dcb6458c1f133e7c20e5120c1c213a1b619b6cd1947c6a"
 
 
 def require(ok, message):
@@ -72,8 +74,12 @@ def main():
     parser.add_argument("engine", type=Path, help="Godot 4.6.3 portable .exe, with editor_data/export_templates")
     parser.add_argument("rcedit", type=Path, help="rcedit@4.0.1 package/bin/rcedit-x64.exe")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--preview", action="store_true", help="Private subtitle-only QA, cannot approve release")
+    narration = parser.add_mutually_exclusive_group(required=True)
+    narration.add_argument("--intro-voice", type=Path, help="Authorized v0.9.6 V9.wav master")
+    narration.add_argument("--preview", action="store_true", help="Private subtitle-only QA, cannot approve release")
     args = parser.parse_args()
+    if args.intro_voice and digest(args.intro_voice) != INTRO_SHA:
+        parser.error("The provided WAV does not match the v0.9.6 V9 master")
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     def git(*args):
@@ -87,6 +93,9 @@ def main():
         archive.extractall(repo)
     game = repo/"game"
     files = media(repo)
+    if args.intro_voice:
+        shutil.copyfile(args.intro_voice, game/INTRO)
+        files.add(INTRO)
     engine = Path(shutil.copyfile(args.engine, out/"godot.exe"))
     (out/"._sc_").touch()
     template = Path("editor_data/export_templates/4.6.3.stable/windows_release_x86_64.exe")

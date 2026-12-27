@@ -23,10 +23,10 @@ Importă `game/project.godot` în Godot 4.6.3 Standard, cu GL Compatibility, apo
 Dintr-un checkout curat, cu Python 3.11+, Godot portabil cu șablonul Windows x64 în editor_data și rcedit-x64 din pachetul npm rcedit 4.0.1, rulează în PowerShell cu un director nou de ieșire
 
 ```powershell
-python -B distributie/verify.py $Godot $Rcedit $Output
+python -B distributie/verify.py $Godot $Rcedit $Output --intro-voice $V9
 ```
 
-Comanda importă proiectul din HEAD, rulează testele, exportă și compară inventarul PCK cu MEDIA.csv și distributie/runtime.txt. Verificarea finală se oprește în lipsa replicii V9. Până la clarificarea drepturilor, doar pentru verificări interne cu subtitrări, adaugă `--preview`. Presetul exclude V9, vocile de scenă, testele, uneltele și materialele private. Nu include în Git înregistrări de lucru.
+Comanda importă proiectul din HEAD, rulează testele, exportă și compară inventarul PCK cu MEDIA.csv, distributie/runtime.txt și resursa de voce autorizată. `$V9` indică masterul original v0.9.6, furnizat separat. Scriptul îi verifică hashul înainte de a-l copia în checkout-ul temporar. Pentru testare internă cu subtitrări, `--preview` omite fișierul. Presetul exclude vocile de scenă, testele, uneltele și materialele private. Masterul V9 rămâne în afara Git.
 
 Pentru installer și arhiva portabilă, rulează `python distributie/pack.py --help`. Scriptul verifică hashul executabilului și folosește NSIS 3. Pachetele sunt nesemnate.
 

@@ -230,7 +230,8 @@ func exercise() -> void:
 		await click(game)
 		expect(game.run.scene().id == content.scenes[scene_index].id, "Ordinea scenelor noi este păstrată")
 		if scene_index >= 7:
-			expect(game.art.texture != null and game.art.texture.resource_path.ends_with("/" + game.run.scene().art + ".webp"),
+			var plate: String = game.run.beat().get("art", game.run.scene().art)
+			expect(game.art.texture != null and game.art.texture.resource_path.ends_with("/" + plate + ".webp"),
 				"Scena nouă are decorul ei")
 			await capture(String(game.run.scene().id))
 		for beat in content.scenes[scene_index].beats:

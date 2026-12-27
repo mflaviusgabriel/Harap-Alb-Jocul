@@ -182,8 +182,8 @@ func _frontispiece() -> void:
 			"După basmul lui Ion Creangă",
 			"Muzică · Kevin MacLeod și Filament Studios",
 			"Ilustrații realizate cu ajutorul IA",
-			"v1.0.0 · Muzică și subtitrări",
-			"Dublajul V9 rămâne în arhiva privată.",
+			"v1.0.0 · Voce și subtitrări" if ResourceLoader.exists("res://sound/V9.wav") else "v1.0.0 · Muzică și subtitrări",
+			"Vocea de la intro este generată cu IA." if ResourceLoader.exists("res://sound/V9.wav") else "Această copie nu include vocea de la intro.",
 			"Licențe și surse în CREDITS.md",
 		]
 		for i in lines.size():
