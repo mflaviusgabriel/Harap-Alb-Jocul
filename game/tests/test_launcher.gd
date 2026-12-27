@@ -168,6 +168,24 @@ func _exercise() -> void:
 	await process_frame
 	shell = _launch([])
 	_expect(shell.in_menu and shell.intro_policy == 2, "Introducere dezactivată")
+	shell.fullscreen_check.button_pressed = true
+	_expect(shell.fullscreen, "Fullscreen din setări")
+	shell.queue_free()
+	await process_frame
+	shell = _launch([])
+	_expect(shell.fullscreen and shell.fullscreen_check.button_pressed, "Fullscreen persistă după relansare")
+	var f11 := InputEventKey.new()
+	f11.keycode = KEY_F11
+	f11.pressed = true
+	root.push_input(f11)
+	_expect(not shell.fullscreen and not shell.fullscreen_check.button_pressed, "F11 revine în fereastră")
+	shell._on_action("start")
+	_expect(not shell.game.fullscreen_check.button_pressed, "Setările jocului afișează starea curentă")
+	shell.game.fullscreen_check.button_pressed = true
+	_expect(shell.fullscreen, "Setările jocului activează fullscreen")
+	root.push_input(f11)
+	_expect(not shell.fullscreen and not shell.game.fullscreen_check.button_pressed, "F11 sincronizează setările jocului")
+	shell._return_to_menu()
 	shell._on_action("replay")
 	_expect(not shell.in_menu, "Replay rămâne disponibil")
 

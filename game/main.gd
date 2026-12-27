@@ -111,6 +111,7 @@ var sound: Soundtrack
 var sound_button: Button
 var sound_muted := false
 signal preferences_changed
+var fullscreen_check: CheckButton
 var levels := {"master":1.0, "music":1.0, "effects":1.0, "voice":1.0}
 var volume_controls := {}
 var motion: CheckButton
@@ -791,6 +792,10 @@ func build_audio_options() -> void:
 		preferences_changed.emit()
 	)
 	options.add_child(motion)
+	if get_parent().has_method("_set_fullscreen"):
+		fullscreen_check = CheckButton.new()
+		fullscreen_check.text = "Fullscreen · F11"
+		options.add_child(fullscreen_check)
 	var mute := button("Comută sunetul")
 	mute.pressed.connect(toggle_sound)
 	options.add_child(mute)
@@ -801,7 +806,7 @@ func build_audio_options() -> void:
 
 func open_audio_options() -> void:
 	if not battle_busy:
-		audio_options.popup_centered(Vector2i(450, 465))
+		audio_options.popup_centered(Vector2i(450, 500 if fullscreen_check else 465))
 
 
 func close_audio_options() -> void:

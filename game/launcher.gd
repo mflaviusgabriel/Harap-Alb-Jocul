@@ -21,13 +21,15 @@ var volume := 1.0
 var muted := false
 var mix := {"music":1.0, "effects":1.0, "voice":1.0}
 var motion: CheckBox
+var fullscreen_check: CheckBox
+var fullscreen := false
+var intro_input := false
 var seen := false
 var intro_policy := 0
 var intro_options: OptionButton
 
 
 func _ready() -> void:
-	set_process_input(false)
 	for arg in arguments:
 		if arg == "--prezentare-automata" or arg.begins_with("--demo="):
 			_load_game(false)
@@ -46,6 +48,7 @@ func _ready() -> void:
 			intro_policy = setting
 		reduced = prefs.get_value("intro", "reduced", false) == true
 		lite = prefs.get_value("intro", "lite", false) == true
+		fullscreen = prefs.get_value("display", "fullscreen", false) == true
 		subtitles = prefs.get_value("intro", "subtitles", true) == true
 		volume = _level(prefs.get_value("intro", "volume", 1.0))
 		muted = prefs.get_value("audio", "muted", false) == true
@@ -54,6 +57,7 @@ func _ready() -> void:
 	reduced = reduced or "--reduced" in arguments
 	lite = lite or "--lite" in arguments
 	_build_controls()
+	_apply_fullscreen(fullscreen)
 	_play(not private_run and (intro_policy == 2 or (intro_policy == 1 and seen) or "--menu" in arguments))
 
 
@@ -71,6 +75,7 @@ func _save() -> void:
 	prefs.set_value("intro", "lite", lite)
 	prefs.set_value("intro", "subtitles", subtitles)
 	prefs.set_value("intro", "volume", volume)
+	prefs.set_value("display", "fullscreen", fullscreen)
 	prefs.set_value("audio", "muted", muted)
 	for key in mix:
 		prefs.set_value("audio", key, mix[key])
@@ -82,6 +87,32 @@ func _sync_game() -> void:
 	var levels := mix.duplicate()
 	levels.master = volume
 	game.apply_preferences(levels, muted, reduced)
+
+
+func _apply_fullscreen(enabled: bool) -> void:
+	fullscreen = enabled
+	var window := get_tree().root
+	var mode := Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
+	if window.mode != mode:
+		window.mode = mode
+	if fullscreen_check:
+		fullscreen_check.set_pressed_no_signal(enabled)
+	if game and game.fullscreen_check:
+		game.fullscreen_check.set_pressed_no_signal(enabled)
+
+
+func _set_fullscreen(enabled: bool) -> void:
+	_apply_fullscreen(enabled)
+	_save()
+
+
+func _fullscreen_key(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F11:
+		if not event.echo:
+			_set_fullscreen(not fullscreen)
+		get_viewport().set_input_as_handled()
+		return true
+	return false
 
 
 func _update_options() -> void:
@@ -106,6 +137,9 @@ func _load_game(interactive := true) -> void:
 	if interactive:
 		_sync_game()
 		game.preferences_changed.connect(_update_options)
+		game.fullscreen_check.set_pressed_no_signal(fullscreen)
+		game.fullscreen_check.toggled.connect(_set_fullscreen)
+		game.audio_options.window_input.connect(_fullscreen_key)
 	if game.player_controls:
 		game.return_to_menu_requested.connect(_return_to_menu)
 		game.player.loaded.connect(_enter_game)
@@ -188,7 +222,7 @@ func _on_action(id: String) -> void:
 			close.text = "Închide   ·   Esc"
 			bar.show()
 			level.grab_focus()
-			set_process_input(true)
+			intro_input = true
 		"replay":
 			_play()
 		"exit":
@@ -209,7 +243,7 @@ func _play(direct := false) -> void:
 		get_tree().auto_accept_quit = true
 	in_menu = direct
 	_start_film()
-	set_process_input(not direct)
+	intro_input = not direct
 	if not direct and not recording:
 		close.text = "Sari peste   ·   Esc"
 		_reveal()
@@ -236,7 +270,7 @@ func _finish(instant := true) -> void:
 	if not film or in_menu:
 		return
 	in_menu = true
-	set_process_input(false)
+	intro_input = false
 	idle.stop()
 	bar.hide()
 	seen = true
@@ -248,7 +282,7 @@ func _dismiss() -> void:
 	if not in_menu:
 		_finish()
 		return
-	set_process_input(false)
+	intro_input = false
 	bar.hide()
 	_save()
 	film.set_menu_enabled(true)
@@ -263,6 +297,8 @@ func _apply_options() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _fullscreen_key(event) or not intro_input:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			get_viewport().set_input_as_handled()
@@ -350,6 +386,8 @@ func _build_controls() -> void:
 		_save()
 		_apply_options()
 	).tooltip_text = "Reduce detaliile introducerii și ale meniului"
+	fullscreen_check = _check(row, "Fullscreen", fullscreen, _set_fullscreen)
+	fullscreen_check.tooltip_text = "Comută între ecran complet și fereastră · F11"
 	intro_options = OptionButton.new()
 	intro_options.tooltip_text = "Când se redă introducerea"
 	for setting in ["Întotdeauna", "Doar la prima pornire", "Dezactivată"]:
