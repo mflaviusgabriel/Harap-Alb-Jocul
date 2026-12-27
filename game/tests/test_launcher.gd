@@ -119,6 +119,7 @@ func _exercise() -> void:
 	await process_frame
 	_expect(shell.in_menu and shell.film == final_scene, "Final fără înlocuirea scenei")
 	_expect(shell.film.score == final_score, "Continuitatea sunetului la final")
+	current_scene = shell
 	shell.film.buttons[1].pressed.emit()
 	await process_frame
 	await process_frame
@@ -131,10 +132,12 @@ func _exercise() -> void:
 	shell.film.buttons[0].pressed.emit()
 	await process_frame
 	_expect(shell.film == null and game.visible and game.run.mode == "prologue", "Joc")
+	_expect(not auto_accept_quit, "În joc, închiderea trece prin salvare")
 	game.reset_run()
 	await process_frame
 	await process_frame
 	_expect(shell.in_menu and not game.visible and not game.can_process(), "Revenire")
+	_expect(auto_accept_quit, "Meniul trebuie să se poată închide după revenire")
 	shell.film.buttons[1].pressed.emit()
 	await process_frame
 	game.select_showcase("fantana")
@@ -142,6 +145,7 @@ func _exercise() -> void:
 	await process_frame
 	_expect(game.visible and shell.film == null, "Acces la fântână")
 	game.sound.set_muted(true)
+	current_scene = null
 	await create_timer(0.3).timeout
 	shell.queue_free()
 	await process_frame

@@ -114,9 +114,9 @@ func _load_game(interactive := true) -> void:
 				film.set_menu_enabled(true)
 				film.buttons[7].grab_focus.call_deferred()
 		)
-	if get_tree().current_scene == self:
-		get_tree().auto_accept_quit = false
 	if not interactive:
+		if get_tree().current_scene == self:
+			get_tree().auto_accept_quit = false
 		return
 	game.hide()
 	game.sound.set_muted(true)
@@ -150,6 +150,8 @@ func _return_to_menu() -> void:
 
 
 func _enter_game() -> void:
+	if get_tree().current_scene == self:
+		get_tree().auto_accept_quit = false
 	in_menu = false
 	_retire_film()
 	game.show()
@@ -203,6 +205,8 @@ func _retire_film() -> void:
 
 
 func _play(direct := false) -> void:
+	if get_tree().current_scene == self:
+		get_tree().auto_accept_quit = true
 	in_menu = direct
 	_start_film()
 	set_process_input(not direct)
