@@ -17,6 +17,8 @@ func run() -> void:
 	var score := preload("res://sound/score.gd").new()
 	root.add_child(score)
 	var missing := not ResourceLoader.exists("res://sound/V9.wav")
+	if "--require-v9" in OS.get_cmdline_user_args():
+		verify(not missing, "Lipsește replica obligatorie V9 din intro")
 	for voice in ["V9", "OFF", "unknown"]:
 		score.setup(voice)
 		await process_frame
@@ -32,6 +34,12 @@ func run() -> void:
 				wind = stem
 		var original := wind.volume_linear
 		score.tick(10.0)
+		var narrators := 0
+		for stem in score._starts:
+			if stem.bus == "IntroNarator":
+				narrators += 1
+				verify(stem.playing and score._starts[stem] == 10.0, "replica la deschiderea cărții")
+		verify(narrators == int(active), "un singur narator la reluare")
 		verify(absf(wind.volume_linear / original - (0.58 if active else 1.0)) < 0.01, "duck")
 		score.tick(11.0 + score.duration)
 		verify(is_equal_approx(wind.volume_linear, original), "release")

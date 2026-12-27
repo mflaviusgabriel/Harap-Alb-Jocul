@@ -86,11 +86,14 @@ def main():
     with zipfile.ZipFile(portable, "w") as archive:
         for item in sorted(payload.iterdir()):
             info = zipfile.ZipInfo(item.name, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             with item.open("rb") as source, archive.open(info, "w") as member:
                 shutil.copyfileobj(source, member)
     with zipfile.ZipFile(portable) as archive:
-        if set(archive.namelist()) != {*sources, ".itch.toml"}:
+        if sorted(archive.namelist()) != sorted([*sources, ".itch.toml"]) or any(
+            item.compress_type != zipfile.ZIP_DEFLATED for item in archive.infolist()
+        ):
             raise RuntimeError("Unexpected portable contents")
         with archive.open("Harap-Alb.exe") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != args.sha256.lower():
