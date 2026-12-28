@@ -1,33 +1,39 @@
 # Harap-Alb — Drumul încercărilor
 
-Parcurge drumul lui Harap-Alb de la casa craiului până la nuntă. Alege ce observi la fiecare încercare, urmărește consecințele și strânge în jurnal dovezi pentru un argument despre basmul lui Ion Creangă.
+![Harap-Alb, Drumul încercărilor](imagini/Banner-1600x480.png)
 
-*A Romanian-language visual novel based on Ion Creangă’s fairy tale. Follow Harap-Alb through his trials and use your journal to develop an argument about the original story.*
+[**Descarcă pe itch.io**](https://flaviusgabriel.itch.io/harap-alb) · [Versiunea Windows v1.0.0 și SHA-256](https://github.com/mflaviusgabriel/Harap-Alb-Jocul/releases/tag/v1.0.0)
 
-## Joacă pe Windows x64
+La fântână poți alege ce verifici înainte să faci următorul pas. Mai târziu, detaliile adunate în jurnal îți servesc la evaluare și la atelierul de redactare. Jocul urmărește basmul lui Ion Creangă până la deznodământ și este în română.
 
-Deschide `Installer.exe` și pornește **Harap-Alb** din meniul Start. Pentru ediția portabilă, extrage arhiva și deschide `Harap-Alb.exe`. Vezi [instrucțiunile de pornire](distributie/Pornire.md) pentru comenzi, salvări și dezinstalare.
+![Alegerea de la fântână](imagini/01-fantana.png)
 
-Poiana încheie primul capitol. Poți recapitula acolo sau poți continua spre Gerilă. După nuntă, răspunde la 12 întrebări și încearcă Atelierul BAC. Argument, Basm, Personaj și Relație au ciorne separate. Poți redacta fără model sau poți studia cele trei eseuri de peste 400 de cuvinte. La închidere, jocul salvează automat progresul. Dacă o ciornă veche nu are o cerință identificabilă, o poți recupera în atelier.
+## Pentru jucători
 
-## Capturi din v1.0.0
+Descarcă pachetul portabil, extrage-l într-un dosar din Documente și pornește `Harap-Alb.exe`. Dacă preferi o scurtătură în Start, rulează `Installer.exe`. Poți dezinstala jocul din **Setări → Aplicații → Aplicații instalate**. Ambele pachete sunt pentru Windows x64.
 
-![Meniul principal al jocului, în fața curții împărătești](distributie/capturi/meniu.png)
+Mouse sau Tab și Enter pentru alegeri. Săgeata la stânga recitește cadrele vizitate. F5 salvează rapid, F9 încarcă salvarea rapidă, iar F11 comută ecranul complet. Găsești Fullscreen și în Setări.
 
-![Evaluarea de după nuntă, cu selectorul de cerință, modul de lucru și ciorna](distributie/capturi/evaluare.png)
+Installerul este nesemnat. Compară `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Installer.exe'` cu `SHA256SUMS.txt` de la versiunea v1.0.0. Dacă suma diferă sau Defender detectează o amenințare, nu rula fișierul și raportează problema.
 
-## Dezvoltare și licențiere
+## Cum a început proiectul
 
-Importă `game/project.godot` în Godot 4.6.3 Standard, cu GL Compatibility, apoi pornește proiectul cu F5. Exportul Windows x64 folosește profilul **Windows Desktop** și template-urile aceleiași versiuni Godot.
+![Sigla originală Filament Studios](imagini/Filament-Studios.png)
 
-Dintr-un checkout curat, cu Python 3.11+, Godot portabil cu șablonul Windows x64 în editor_data și rcedit-x64 din pachetul npm rcedit 4.0.1, rulează în PowerShell cu un director nou de ieșire
+Proiectul a pornit la liceu, pentru Educație antreprenorială, cu predarea pe 16 decembrie 2026. **Filament Studios** era studioul fictiv creat pentru temă. Jocul a continuat după predare pentru a deveni o piesă de portofoliu care poate fi jucată de la început până la final.
 
-```powershell
-python -B distributie/verify.py $Godot $Rcedit $Output --intro-voice $V9
-```
+Într-o versiune veche, testele treceau, dar traseul jucabil se încheia în Poiana albinelor. Gerilă și ceilalți patru tovarăși urmau încă în plan. Revizia literară pentru BAC a pus episoadele rămase în ordine. În v1.0.0 poți trece din Poiană la Gerilă și continua până la nuntă și evaluare.
 
-Comanda importă proiectul din HEAD, rulează testele, exportă și compară inventarul PCK cu MEDIA.csv, distributie/runtime.txt și resursa de voce autorizată. `$V9` indică masterul original v0.9.6, furnizat separat. Scriptul îi verifică hashul înainte de a-l copia în checkout-ul temporar. Pentru testare internă cu subtitrări, `--preview` omite fișierul. Presetul exclude vocile de scenă, testele, uneltele și materialele private. Masterul V9 rămâne în afara Git.
+Am recuperat replica V9 din materialele originale v0.9.6. Se aude când se deschide cartea, pe sincronizarea păstrată din acea versiune. Secvența trece apoi în meniul interactiv.
 
-Pentru installer și arhiva portabilă, rulează `python distributie/pack.py --help`. Scriptul verifică hashul executabilului și folosește NSIS 3. Pachetele sunt nesemnate.
+![Harap-Alb îl întâlnește pe Gerilă](imagini/03-gerila.png)
 
-Vezi [creditele și licențele resurselor](CREDITS.md) și [licența motorului Godot](Godot-LICENSE.txt). Proiectul nu are o licență open-source generală.
+## Pentru dezvoltatori
+
+Jocul folosește Godot 4.6.3, randare GL Compatibility și distribuție Windows x64. Proiectul Godot se află în folderul game. Vezi RELUARE.md pentru pornirea din sursă. Vocea V9 este inclusă în pachetele de joc. Proiectul nu are o licență generală open-source.
+
+## Credite și licențe
+
+După *Povestea lui Harap-Alb* de Ion Creangă. Muzică de Kevin MacLeod, CC BY 4.0. Resurse audio CC0 de Kenney și Thimras. Ilustrații realizate cu ImageGen și voce sintetică realizată cu Supertonic 3 și ZONOS3-Mini. Pachetele includ lista pieselor, creditele și notificările Godot.
+
+[Creditele complete și licențele](CREDITS.md).

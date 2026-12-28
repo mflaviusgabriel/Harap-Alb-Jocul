@@ -19,7 +19,7 @@ Kevin MacLeod ([Incompetech](https://incompetech.com/)) composed the following t
 - Filament Studios supplied the B3 *Continuous Filament* animation and jingle. The opening score, wind, book sounds and the well’s footsteps, lid impact and breath use procedural synthesis.
 - OpenAI ImageGen produced illustrations for the project, including the book, kingdom, characters and well. The game places typography and controls over the artwork. Project work also used AI assistance for programming, visual review and documentation.
 
-The game opens with an illustrated sequence, score and subtitles. The private v1.0.0 candidate uses the original Romanian V9 narration from v0.9.6. Filament Studios generated it with Supertone Supertonic 3 and Zyphra ZONOS3-Mini. Scene voice tests remain in the private evaluation archive.
+The game opens with an illustrated sequence, score and subtitles. The v1.0.0 Windows packages include the original synthetic Romanian V9 narration from v0.9.6. The project generated the voice with [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) and [Zyphra ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini). The packages include the resulting narration. Model weights and voice references are kept separately. Scene voice tests remain in the private evaluation archive.
 
 ## Runtime and rights
 
